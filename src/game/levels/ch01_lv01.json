@@ -1,0 +1,66 @@
+{
+  "levelId": "ch01_lv01_demo",
+  "chapter": 1,
+  "levelNumber": 1,
+  "title": "初到田埂",
+  "description": "用固定朝向的管道连接泉眼两侧，让水流覆盖整片演示田。",
+  "rows": 4,
+  "cols": 4,
+  "coordinateBase": 0,
+  "irrigationMode": "pipe_cell",
+  "time": {
+    "baseSeconds": 53,
+    "threeStarSeconds": 37,
+    "speedRunSeconds": 21
+  },
+  "targets": {
+    "passIrrigationRate": 0.6,
+    "thanksIrrigationRate": 0.8,
+    "threeStarIrrigationRate": 0.9
+  },
+  "challenge": {
+    "type": "zero_leak",
+    "label": "零漏水"
+  },
+  "spring": {
+    "row": 0,
+    "col": 0,
+    "outPorts": ["E", "S"]
+  },
+  "terrain": [
+    {
+      "row": 0,
+      "col": 0,
+      "type": "spring",
+      "placeable": false,
+      "irrigable": false
+    }
+  ],
+  "preplacedPipes": [],
+  "initialQueue": [
+    "P01", "P01", "P09", "P08", "P01",
+    "P11", "P10", "P01", "P09", "P08",
+    "P01", "P01", "P10", "P02", "P02"
+  ],
+  "standardSolution": [
+    { "row": 0, "col": 1, "pipeId": "P01", "source": "player" },
+    { "row": 0, "col": 2, "pipeId": "P01", "source": "player" },
+    { "row": 0, "col": 3, "pipeId": "P09", "source": "player" },
+    { "row": 1, "col": 3, "pipeId": "P08", "source": "player" },
+    { "row": 1, "col": 2, "pipeId": "P01", "source": "player" },
+    { "row": 1, "col": 1, "pipeId": "P11", "source": "player" },
+    { "row": 2, "col": 1, "pipeId": "P10", "source": "player" },
+    { "row": 2, "col": 2, "pipeId": "P01", "source": "player" },
+    { "row": 2, "col": 3, "pipeId": "P09", "source": "player" },
+    { "row": 3, "col": 3, "pipeId": "P08", "source": "player" },
+    { "row": 3, "col": 2, "pipeId": "P01", "source": "player" },
+    { "row": 3, "col": 1, "pipeId": "P01", "source": "player" },
+    { "row": 3, "col": 0, "pipeId": "P10", "source": "player" },
+    { "row": 2, "col": 0, "pipeId": "P02", "source": "player" },
+    { "row": 1, "col": 0, "pipeId": "P02", "source": "player" }
+  ],
+  "notes": [
+    "演示关卡：交付包未提供正式逐格标准解，本关卡用于验证核心玩法。",
+    "通水管道所在的田地块计入灌溉，空田不会被相邻水流直接灌溉。"
+  ]
+}

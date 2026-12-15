@@ -1,0 +1,14 @@
+{
+  "miniprogramRoot": "dist/weapp/",
+  "projectname": "shuiqu-battle-demo",
+  "description": "水渠大作战微信小程序 demo",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "3.6.6",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  }
+}
