@@ -45,6 +45,7 @@ miniapp-demo/
 ├── raw-assets/
 │   └── 水渠素材包/              # 原始美术素材（约 29 MB），src/assets 由此整理而来
 ├── project.config.json         # 微信开发者工具项目配置
+├── .npmrc                      # 项目级 npm 配置（国内镜像）
 ├── babel.config.js
 ├── tsconfig.json
 └── package.json
@@ -60,12 +61,14 @@ miniapp-demo/
 | 包管理器 | npm（仓库内为 `package-lock.json`） |
 | IDE | 微信开发者工具（仅真机/小程序预览时需要） |
 
-首次安装依赖**务必带镜像**，否则默认源会非常慢（实测 13 分钟以上）：
+仓库根目录已内置 `.npmrc`，`npm install` 会自动使用国内镜像：
 
 ```powershell
 cd miniapp-demo
-npm install --registry=https://registry.npmmirror.com
+npm install
 ```
+
+> 直接走默认源会非常慢（实测 13 分钟以上），才加了这条配置。如需临时切回官方源，用 `npm install --registry=https://registry.npmjs.org`。`.npmrc` 是项目级配置，不会影响你其他项目。
 
 ---
 
