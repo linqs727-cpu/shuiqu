@@ -1,0 +1,37 @@
+{
+  "levelId": "ch01_lvXX",
+  "chapter": 1,
+  "levelNumber": 1,
+  "title": "关卡名称",
+  "description": "关卡说明",
+  "rows": 4,
+  "cols": 4,
+  "coordinateBase": 0,
+  "time": {
+    "baseSeconds": 0,
+    "threeStarSeconds": 0,
+    "speedRunSeconds": 0
+  },
+  "targets": {
+    "passIrrigationRate": 0.6,
+    "thanksIrrigationRate": 0.8,
+    "threeStarIrrigationRate": 0.9
+  },
+  "challenge": {
+    "type": "zero_leak",
+    "label": "零漏水"
+  },
+  "spring": {
+    "row": 0,
+    "col": 0,
+    "outPorts": [
+      "E",
+      "S"
+    ]
+  },
+  "terrain": [],
+  "preplacedPipes": [],
+  "initialQueue": [],
+  "standardSolution": [],
+  "notes": []
+}

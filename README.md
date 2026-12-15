@@ -39,6 +39,11 @@ miniapp-demo/
 │   ├── build-single-file.ps1   # 单文件版构建脚本（无第三方依赖）
 │   └── single-file/
 │       └── template.html       # 单文件版模板（含 __ASSET_JSON__ 占位符）
+├── docs/                       # 策划与交付文档（原始资料，供规则核对）
+│   ├── 水渠大作战_AI开发交付包/   # 需求、规则细则、UI 说明、关卡 JSON 规范、验收标准
+│   └── 《水渠大作战》完整游戏规划（AI修订版）.docx
+├── raw-assets/
+│   └── 水渠素材包/              # 原始美术素材（约 29 MB），src/assets 由此整理而来
 ├── project.config.json         # 微信开发者工具项目配置
 ├── babel.config.js
 ├── tsconfig.json

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "assetRoot": "assets",
+  "assets": [
+    {
+      "id": "terrain_farmland_dry",
+      "path": "terrain/terrain_farmland_dry.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "terrain_farmland_wet",
+      "path": "terrain/terrain_farmland_wet.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "terrain_farmland_green",
+      "path": "terrain/terrain_farmland_green.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "terrain_rock",
+      "path": "terrain/terrain_rock.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "terrain_spring",
+      "path": "terrain/terrain_spring.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p01_horizontal",
+      "path": "pipes/pipe_p01_horizontal.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p02_vertical",
+      "path": "pipes/pipe_p02_vertical.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p03_cross",
+      "path": "pipes/pipe_p03_cross.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p04_t_missing_n",
+      "path": "pipes/pipe_p04_t_missing_n.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p05_t_missing_s",
+      "path": "pipes/pipe_p05_t_missing_s.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p06_t_missing_w",
+      "path": "pipes/pipe_p06_t_missing_w.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p07_t_missing_e",
+      "path": "pipes/pipe_p07_t_missing_e.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p08_corner_nw",
+      "path": "pipes/pipe_p08_corner_nw.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p09_corner_sw",
+      "path": "pipes/pipe_p09_corner_sw.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p10_corner_ne",
+      "path": "pipes/pipe_p10_corner_ne.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "pipe_p11_corner_se",
+      "path": "pipes/pipe_p11_corner_se.png",
+      "type": "image",
+      "required": true
+    },
+    {
+      "id": "ui_btn_water",
+      "path": "ui/ui_btn_water.png",
+      "type": "image",
+      "required": true
+    }
+  ]
+}
