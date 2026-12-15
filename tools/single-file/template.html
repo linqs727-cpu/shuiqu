@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#183f35" />
+<title>水渠大作战 · 演示</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: repeating-linear-gradient(135deg, #1d493c 0, #1d493c 16px, #1b4438 16px, #1b4438 32px);
+    color: #352719;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+  .page { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+  .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 16px 16px 24px; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; min-height: 54px; margin-bottom: 12px; color: #fff8dc; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-title { font-size: 24px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 3px 0 #0d2b24; }
+  .badge { padding: 3px 6px; border: 1px solid #d5b86c; border-radius: 4px; color: #f3d889; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+  .level-name { margin-top: 4px; color: #b9d7b1; font-size: 12px; }
+  .pause-btn { width: 54px; height: 32px; border: 1px solid rgba(255,248,220,.32); border-radius: 8px; background: rgba(9,38,31,.4); color: #f8ecc9; font-size: 12px; }
+
+  .hud { display: flex; align-items: center; padding: 12px 14px; border: 2px solid #c79a54; border-radius: 12px; background: #f8ebc9; box-shadow: 0 5px 0 #6d4728, inset 0 0 0 2px #fff7df; }
+  .timer-box { width: 92px; padding-right: 14px; border-right: 1px dashed #bfa16c; text-align: center; }
+  .caption { color: #806b47; font-size: 11px; font-weight: 600; }
+  .timer { margin-top: 2px; color: #2e4c3c; font-family: Consolas, monospace; font-size: 25px; font-weight: 900; line-height: 1.2; }
+  .timer.urgent { color: #bd493b; animation: pulse .8s steps(2) infinite; }
+  .rate-box { flex: 1; min-width: 0; padding-left: 14px; }
+  .rate-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .rate { color: #277c83; font-size: 22px; font-weight: 900; }
+  .track { position: relative; height: 12px; margin-top: 7px; overflow: hidden; border: 2px solid #6d5b38; border-radius: 3px; background: #c9b98d; }
+  .fill { height: 100%; width: 0; background: repeating-linear-gradient(90deg, #63bfd0 0, #63bfd0 8px, #8bd8e3 8px, #8bd8e3 12px); transition: width .25s ease; }
+  .mark { position: absolute; top: 0; width: 2px; height: 100%; background: rgba(53,39,25,.65); }
+  .m60 { left: 60%; } .m80 { left: 80%; } .m90 { left: 90%; }
+  .track-labels { display: flex; justify-content: space-between; margin-top: 4px; color: #8a7350; font-size: 8px; }
+
+  .challenge { display: flex; align-items: center; margin: 12px 2px 10px; color: #e9ddbc; font-size: 11px; }
+  .ch-tag { padding: 3px 6px; border-radius: 4px; background: #b47738; color: #fff3ce; font-weight: 700; }
+  .ch-name { margin-left: 7px; color: #fff4cf; font-weight: 700; }
+  .ch-status { margin-left: auto; color: #b9d7b1; }
+
+  .board-frame { position: relative; padding: 7px; border: 3px solid #b27a3d; border-radius: 8px; background: #5b3a24; box-shadow: 0 7px 0 #302217, 0 10px 20px rgba(6,27,21,.32); }
+  .board { display: grid; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border: 2px solid #412c1c; background: #8b5e3c; }
+  .cell { position: relative; overflow: hidden; border: 1px solid rgba(71,44,25,.45); background: #8b5e3c; cursor: pointer; }
+  .cell img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; -webkit-user-drag: none; user-select: none; pointer-events: none; }
+  .cell .pipe { z-index: 2; }
+  .cell .water { z-index: 3; animation: waterglow .55s steps(2) infinite; }
+  .cell .hl { z-index: 4; animation: breathe .8s steps(2) infinite; }
+  .cell.watered { border-color: rgba(105,199,215,.8); }
+  .sport { position: absolute; z-index: 5; width: 10px; height: 10px; border: 2px solid #e4fbff; border-radius: 50%; background: #3e9db5; box-shadow: 0 0 0 2px rgba(36,90,94,.45); }
+  .sport.e { top: calc(50% - 5px); right: 2px; }
+  .sport.s { bottom: 2px; left: calc(50% - 5px); }
+  .leak { position: absolute; z-index: 8; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 2px solid #ffe0c4; border-radius: 50%; background: #c64738; color: #fff; font-size: 12px; font-weight: 900; box-shadow: 0 2px 0 #713126; animation: leakpulse .6s steps(2) infinite; }
+  .leak.n { top: 1px; left: calc(50% - 9px); }
+  .leak.e { top: calc(50% - 9px); right: 1px; }
+  .leak.s { bottom: 1px; left: calc(50% - 9px); }
+  .leak.w { top: calc(50% - 9px); left: 1px; }
+
+  .banner { display: flex; align-items: center; justify-content: center; margin-top: 12px; padding: 8px 10px; border: 1px solid #78cbd5; border-radius: 7px; background: #d8f1e9; color: #315f57; font-size: 10px; text-align: center; }
+  .banner.flowing { border-color: #6ba7b9; background: #d6edf2; color: #2e6875; }
+  .dot { width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #3e9db5; animation: breathe .8s steps(2) infinite; flex: none; }
+
+  .hand { margin-top: 14px; padding: 13px 14px 11px; border: 2px solid #c99a54; border-radius: 12px; background: #f8ebc9; box-shadow: 0 6px 0 #674429, inset 0 0 0 2px #fff7df; }
+  .hand-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 9px; border-bottom: 1px dashed #c1a470; }
+  .hand-title { color: #4a3521; font-size: 14px; font-weight: 900; }
+  .hand-rule { color: #947a51; font-size: 10px; }
+  .hand-body { display: flex; align-items: center; min-height: 112px; padding: 9px 0; }
+  .current-col { display: flex; flex-direction: column; align-items: center; width: 116px; padding-right: 13px; border-right: 1px dashed #c1a470; }
+  .current-pipe { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin-top: 3px; border: 2px solid #ad7c43; border-radius: 9px; background: #a97745; box-shadow: inset 0 0 0 3px #d5a867, 0 3px 0 #78522f; touch-action: none; cursor: grab; }
+  .current-pipe.dragging { opacity: .45; }
+  .current-pipe img { width: 70px; height: 70px; image-rendering: pixelated; pointer-events: none; }
+  .empty { color: #f6dfae; font-size: 12px; }
+  .pipe-name { margin-top: 4px; color: #4f3925; font-size: 11px; font-weight: 700; }
+  .queue-col { flex: 1; min-width: 0; padding-left: 13px; }
+  .next-row { display: flex; justify-content: space-between; margin-top: 11px; gap: 6px; }
+  .next { position: relative; display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border: 1px solid #ba9660; border-radius: 7px; background: #dec28a; box-shadow: inset 0 0 0 2px #eed9aa; }
+  .next img { width: 52px; height: 52px; image-rendering: pixelated; }
+  .qnum { position: absolute; top: 2px; left: 4px; color: #6f5233; font-family: Consolas, monospace; font-size: 9px; font-weight: 700; }
+  .empty-next { width: 24px; height: 3px; background: rgba(115,84,46,.28); }
+
+  .actions { display: flex; gap: 8px; padding-top: 10px; border-top: 1px dashed #c1a470; }
+  .btn { height: 44px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 800; box-shadow: 0 4px 0 rgba(73,47,25,.42); transition: transform .06s; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(73,47,25,.42); }
+  .btn[disabled] { opacity: .48; cursor: not-allowed; }
+  .discard { flex: .85; border: 2px solid #a9834f; background: #e4c992; color: #6d4e2d; }
+  .preview { flex: 1.05; border: 2px solid #609d8f; background: #a9d2b8; color: #2f5c4e; }
+  .preview.active { background: #5b9e90; color: #fff; }
+  .water { flex: 1.2; border: 2px solid #256b7a; background: #4aa7bb; color: #fff; text-shadow: 0 2px 0 #2a7080; }
+  .tip { margin-top: 10px; color: #8b7350; font-size: 9px; text-align: center; }
+  .foot { margin-top: 14px; color: #9fc4a6; font-size: 9px; text-align: center; }
+
+  .ghost { position: fixed; z-index: 70; width: 76px; height: 76px; opacity: .82; pointer-events: none; transform: rotate(-3deg); image-rendering: pixelated; }
+  .mask { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(9,29,24,.78); }
+  .modal { width: 100%; max-width: 420px; max-height: 92vh; padding: 25px 24px 20px; overflow-y: auto; border: 3px solid #c9974d; border-radius: 15px; background: #f8ebc9; box-shadow: 0 8px 0 #593b23, inset 0 0 0 3px #fff6dc; text-align: center; }
+  .modal.compact { max-width: 340px; }
+  .eyebrow { color: #9a713b; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .mtitle { margin-top: 7px; color: #3d3020; font-size: 28px; font-weight: 900; letter-spacing: 2px; }
+  .mdesc { margin: 10px auto 0; color: #7a6648; font-size: 12px; line-height: 1.65; }
+  .goals { display: flex; margin-top: 18px; padding: 12px 0; border-top: 1px dashed #c4a875; border-bottom: 1px dashed #c4a875; }
+  .goal { flex: 1; border-right: 1px solid #ddc99d; }
+  .goal:last-child { border-right: 0; }
+  .gv { color: #3f7160; font-size: 17px; font-weight: 900; }
+  .gl { margin-top: 3px; color: #92764d; font-size: 9px; }
+  .tut { margin: 16px 0; padding: 12px 14px; border-radius: 8px; background: #eddbb3; color: #6e593b; font-size: 11px; line-height: 1.9; text-align: left; }
+  .pbtn { width: 100%; height: 46px; margin-top: 10px; border: 2px solid #2a6553; border-radius: 8px; background: #4d9070; color: #fff9df; font-size: 14px; font-weight: 900; box-shadow: 0 4px 0 #315640; text-shadow: 0 2px 0 #37664d; }
+  .sbtn { width: 100%; height: 42px; margin-top: 10px; border: 2px solid #ad874f; border-radius: 8px; background: #e2c68e; color: #684c2d; font-size: 14px; font-weight: 900; }
+  .tbtn { width: 100%; height: 32px; margin-top: 8px; color: #8a704b; font-size: 11px; }
+  .stars { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .star { color: #c5b898; font-size: 31px; text-shadow: 0 2px 0 #8d7954; }
+  .star.on { color: #edb94f; text-shadow: 0 3px 0 #a76e2c; }
+  .ring { display: flex; align-items: baseline; justify-content: center; width: 118px; height: 118px; margin: 10px auto 0; padding-top: 28px; border: 9px solid #6eb7ac; border-radius: 50%; background: #e9f0ce; box-shadow: inset 0 0 0 4px #f9f3d8, 0 4px 0 #927646; color: #32766e; }
+  .ring b { font-size: 42px; font-weight: 900; line-height: 1; }
+  .ring span { font-size: 17px; font-weight: 800; }
+  .rsum { margin-top: 11px; color: #6f6045; font-size: 11px; }
+  .slist { margin-top: 13px; padding: 9px 14px; border-radius: 8px; background: #eddbb3; }
+  .srow { display: flex; justify-content: space-between; padding: 4px 0; color: #76613f; font-size: 11px; }
+  .srow.total { margin-top: 4px; padding-top: 8px; border-top: 1px dashed #b89b66; color: #3f5f46; font-size: 14px; font-weight: 900; }
+  .rtip { margin-top: 12px; color: #a35c43; font-size: 10px; line-height: 1.5; }
+  .mnote { margin-top: 13px; color: #a18c65; font-size: 9px; }
+
+  @keyframes pulse { 50% { opacity: .55; } }
+  @keyframes waterglow { 50% { filter: brightness(1.15); } }
+  @keyframes breathe { 50% { opacity: .55; } }
+  @keyframes leakpulse { 50% { transform: scale(.82); } }
+
+  @media (max-width: 380px) {
+    .shell { padding: 12px 10px 20px; }
+    .brand-title { font-size: 21px; }
+    .hud { padding: 10px; }
+    .timer-box { width: 82px; padding-right: 9px; }
+    .rate-box { padding-left: 9px; }
+    .hand { padding: 11px 10px 9px; }
+    .current-col { width: 101px; padding-right: 8px; }
+    .queue-col { padding-left: 8px; }
+    .next { width: 49px; height: 49px; }
+    .next img { width: 45px; height: 45px; }
+    .btn { font-size: 11px; }
+    .mask { padding: 16px; }
+    .modal { padding: 20px 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="shell">
+    <header class="header">
+      <div>
+        <div class="brand"><span class="brand-title">水渠大作战</span><span class="badge">DEMO</span></div>
+        <div class="level-name" id="levelName"></div>
+      </div>
+      <button class="pause-btn" id="pauseBtn" type="button">暂停</button>
+    </header>
+
+    <section class="hud">
+      <div class="timer-box">
+        <div class="caption">剩余时间</div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+      <div class="rate-box">
+        <div class="rate-head"><span class="caption" id="rateCaption">预计灌溉率</span><span class="rate" id="rate">0%</span></div>
+        <div class="track">
+          <div class="fill" id="fill"></div>
+          <i class="mark m60"></i><i class="mark m80"></i><i class="mark m90"></i>
+        </div>
+        <div class="track-labels"><span>60 通关</span><span>80 感谢</span><span>90 三星</span></div>
+      </div>
+    </section>
+
+    <section class="challenge">
+      <span class="ch-tag">三星挑战</span>
+      <span class="ch-name" id="chName"></span>
+      <span class="ch-status" id="chStatus"></span>
+    </section>
+
+    <section class="board-frame"><div class="board" id="board"></div></section>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="hand">
+      <div class="hand-head"><span class="hand-title">施工组件</span><span class="hand-rule">固定朝向 · 不可旋转</span></div>
+      <div class="hand-body">
+        <div class="current-col">
+          <div class="caption">当前手牌</div>
+          <div class="current-pipe" id="currentPipe"></div>
+          <div class="pipe-name" id="pipeName"></div>
+        </div>
+        <div class="queue-col">
+          <div class="caption">后续组件</div>
+          <div class="next-row" id="nextRow"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn discard" id="discardBtn" type="button">弃件 2</button>
+        <button class="btn preview" id="previewBtn" type="button">预演 3</button>
+        <button class="btn water" id="waterBtn" type="button">放水</button>
+      </div>
+      <div class="tip">点击空地放置 · 再点自铺件拾回 · 长按放水键预演</div>
+    </section>
+
+    <div class="foot" id="foot"></div>
+  </main>
+
+  <img class="ghost" id="ghost" alt="" hidden />
+  <div class="mask" id="mask" hidden></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ASSETS = __ASSET_JSON__;
+
+  var TERRAIN = {};
+  ['farmland', 'wet', 'irrigated', 'rock', 'roots', 'reservoir', 'spring', 'wasteland'].forEach(function (t) {
+    TERRAIN[t] = ASSETS['terrain:' + t];
+  });
+
+  var HL_AVAILABLE = ASSETS['hl:available'];
+
+  var PIPE_IMG = {};
+  var WATER = {};
+  for (var pi = 1; pi <= 11; pi++) {
+    var pid = 'P' + (pi < 10 ? '0' : '') + pi;
+    PIPE_IMG[pid] = ASSETS['pipe:' + pid];
+    WATER[pid] = [1, 2, 3, 4].map(function (f) { return ASSETS['water:' + pid + '_' + f]; });
+  }
+
+  var PIPE_CONFIG = {
+    P01: ['E', 'W'], P02: ['N', 'S'], P03: ['N', 'E', 'S', 'W'],
+    P04: ['E', 'S', 'W'], P05: ['N', 'E', 'W'], P06: ['N', 'S', 'E'], P07: ['N', 'S', 'W'],
+    P08: ['N', 'W'], P09: ['S', 'W'], P10: ['N', 'E'], P11: ['S', 'E']
+  };
+  var PIPE_NAME = {
+    P01: '横管', P02: '竖管', P03: '十字管', P04: 'T 缺北', P05: 'T 缺南', P06: 'T 缺西',
+    P07: 'T 缺东', P08: '左上弯', P09: '左下弯', P10: '右上弯', P11: '右下弯'
+  };
+  var OPP = { N: 'S', E: 'W', S: 'N', W: 'E' };
+  var OFF = { N: [-1, 0], E: [0, 1], S: [1, 0], W: [0, -1] };
+
+  var LEVEL = {
+    title: '初到田埂',
+    description: '用固定朝向的管道连接泉眼两侧，让水流覆盖整片演示田。',
+    rows: 4,
+    cols: 4,
+    time: { base: 53, three: 37, speed: 21 },
+    targets: { pass: 0.6, thanks: 0.8, three: 0.9 },
+    challenge: '零漏水',
+    spring: { row: 0, col: 0, outPorts: ['E', 'S'] },
+    terrain: [{ row: 0, col: 0, type: 'spring', placeable: false, irrigable: false }],
+    preplaced: [],
+    queue: ['P01', 'P01', 'P09', 'P08', 'P01', 'P11', 'P10', 'P01', 'P09', 'P08', 'P01', 'P01', 'P10', 'P02', 'P02']
+  };
+
+  function K(r, c) { return r + ',' + c; }
+
+  function terrainAt(r, c) {
+    for (var i = 0; i < LEVEL.terrain.length; i++) {
+      var t = LEVEL.terrain[i];
+      if (t.row === r && t.col === c) return t;
+    }
+    return { row: r, col: c, type: 'farmland', placeable: true, irrigable: true };
+  }
+
+  var IRRIGABLE_TOTAL = (function () {
+    var n = 0;
+    for (var r = 0; r < LEVEL.rows; r++) {
+      for (var c = 0; c < LEVEL.cols; c++) {
+        if (terrainAt(r, c).irrigable) n++;
+      }
+    }
+    return n;
+  })();
+
+  function simulate(pipes) {
+    var visited = {};
+    var flowOrder = [];
+    var leaks = [];
+    var leakSeen = {};
+    var irrigated = [];
+    var reservoir = false;
+    var queue = [];
+
+    function addLeak(r, c, port) {
+      var k = K(r, c) + '#' + port;
+      if (!leakSeen[k]) { leakSeen[k] = 1; leaks.push({ row: r, col: c, port: port }); }
+    }
+    function push(k) {
+      if (!visited[k] && queue.indexOf(k) < 0) queue.push(k);
+    }
+
+    LEVEL.spring.outPorts.forEach(function (port) {
+      var o = OFF[port];
+      var r = LEVEL.spring.row + o[0];
+      var c = LEVEL.spring.col + o[1];
+      var pipe = pipes[K(r, c)];
+      if (pipe && PIPE_CONFIG[pipe.pipeId].indexOf(OPP[port]) >= 0) push(K(r, c));
+      else addLeak(LEVEL.spring.row, LEVEL.spring.col, port);
+    });
+
+    while (queue.length) {
+      var key = queue.shift();
+      if (visited[key]) continue;
+      var pipe = pipes[key];
+      if (!pipe) continue;
+      visited[key] = 1;
+      flowOrder.push(key);
+      if (terrainAt(pipe.row, pipe.col).irrigable) irrigated.push(key);
+
+      var ports = PIPE_CONFIG[pipe.pipeId];
+      for (var i = 0; i < ports.length; i++) {
+        var port = ports[i];
+        var o = OFF[port];
+        var r = pipe.row + o[0];
+        var c = pipe.col + o[1];
+        if (r < 0 || r >= LEVEL.rows || c < 0 || c >= LEVEL.cols) { addLeak(pipe.row, pipe.col, port); continue; }
+        if (terrainAt(r, c).type === 'reservoir') { reservoir = true; continue; }
+        if (r === LEVEL.spring.row && c === LEVEL.spring.col) {
+          if (LEVEL.spring.outPorts.indexOf(OPP[port]) < 0) addLeak(pipe.row, pipe.col, port);
+          continue;
+        }
+        var nb = pipes[K(r, c)];
+        if (nb && PIPE_CONFIG[nb.pipeId].indexOf(OPP[port]) >= 0) push(K(r, c));
+        else addLeak(pipe.row, pipe.col, port);
+      }
+    }
+
+    return { flowOrder: flowOrder, irrigated: irrigated, leaks: leaks, reservoir: reservoir };
+  }
+
+  function computeScore(res, elapsed) {
+    var rate = IRRIGABLE_TOTAL ? res.irrigated.length / IRRIGABLE_TOTAL : 0;
+    var success = rate >= LEVEL.targets.pass;
+    var challengeOk = res.leaks.length === 0;
+    var irrScore = Math.round(rate * 600);
+    var timeScore = Math.round(Math.max(0, (LEVEL.time.base - elapsed) / LEVEL.time.base) * 200);
+    var buildScore = Math.max(0, 100 - res.leaks.length * 15);
+    var speedScore = elapsed <= LEVEL.time.speed ? 120 : 0;
+    var resScore = res.reservoir ? 80 : 0;
+    var stars = 0;
+    if (success) stars = 1;
+    if (rate >= LEVEL.targets.thanks) stars = 2;
+    if (rate >= LEVEL.targets.three && elapsed <= LEVEL.time.three && challengeOk) stars = 3;
+    return {
+      rate: rate, success: success, stars: stars,
+      irrScore: irrScore, timeScore: timeScore, buildScore: buildScore,
+      speedScore: speedScore, resScore: resScore,
+      total: irrScore + timeScore + buildScore + speedScore + resScore
+    };
+  }
+
+  var S = {
+    phase: 'intro',
+    pipes: {},
+    queue: [],
+    timeLeft: LEVEL.time.base,
+    paused: false,
+    preview: false,
+    previewUses: 0,
+    readyAt: 0,
+    discards: 2,
+    discarded: [],
+    final: null,
+    flowStep: 0,
+    dragging: false,
+    longPressFired: false,
+    suppressWaterClick: false,
+    suppressClickUntil: 0
+  };
+
+  var el = {
+    levelName: document.getElementById('levelName'),
+    pauseBtn: document.getElementById('pauseBtn'),
+    timer: document.getElementById('timer'),
+    rate: document.getElementById('rate'),
+    rateCaption: document.getElementById('rateCaption'),
+    fill: document.getElementById('fill'),
+    chName: document.getElementById('chName'),
+    chStatus: document.getElementById('chStatus'),
+    board: document.getElementById('board'),
+    banner: document.getElementById('banner'),
+    currentPipe: document.getElementById('currentPipe'),
+    pipeName: document.getElementById('pipeName'),
+    nextRow: document.getElementById('nextRow'),
+    discardBtn: document.getElementById('discardBtn'),
+    previewBtn: document.getElementById('previewBtn'),
+    waterBtn: document.getElementById('waterBtn'),
+    foot: document.getElementById('foot'),
+    ghost: document.getElementById('ghost'),
+    mask: document.getElementById('mask')
+  };
+
+  var heartbeat = null;
+  var flowTimer = null;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(sec) { return pad(Math.floor(sec / 60)) + ':' + pad(sec % 60); }
+
+  function currentPipe() { return S.queue.length ? S.queue[0] : null; }
+
+  function liveResult() { return simulate(S.pipes); }
+
+  function visibleWater() {
+    if (S.preview) return liveResult().flowOrder;
+    if (S.phase === 'flowing' && S.final) return S.final.flowOrder.slice(0, S.flowStep + 1);
+    if (S.phase === 'result' && S.final) return S.final.flowOrder;
+    return [];
+  }
+
+  function shownResult() {
+    if ((S.phase === 'flowing' || S.phase === 'result') && S.final) return S.final;
+    return liveResult();
+  }
+
+  function renderHud() {
+    el.timer.textContent = fmt(S.timeLeft);
+    el.timer.classList.toggle('urgent', S.timeLeft <= 10 && S.phase === 'playing');
+
+    var res = shownResult();
+    var rate = IRRIGABLE_TOTAL ? res.irrigated.length / IRRIGABLE_TOTAL : 0;
+    el.rate.textContent = Math.round(rate * 100) + '%';
+    el.fill.style.width = Math.min(100, rate * 100) + '%';
+    el.rateCaption.textContent = S.phase === 'result' ? '实际灌溉率' : '预计灌溉率';
+    el.chStatus.textContent = res.leaks.length === 0 ? '当前无漏水' : '当前 ' + res.leaks.length + ' 处漏水';
+    el.foot.textContent = '演示关卡 · 弃牌堆 ' + S.discarded.length + ' · 已铺 ' + Object.keys(S.pipes).length + '/' + IRRIGABLE_TOTAL;
+    el.pauseBtn.hidden = S.phase !== 'playing';
+  }
+
+  function renderBoard() {
+    var watered = {};
+    visibleWater().forEach(function (k) { watered[k] = 1; });
+
+    var res = shownResult();
+    var leaks = [];
+    if (S.preview) leaks = liveResult().leaks;
+    else if ((S.phase === 'flowing' || S.phase === 'result') && S.final) leaks = S.final.leaks;
+
+    var leakMap = {};
+    leaks.forEach(function (l) {
+      if (S.phase !== 'result' && S.phase !== 'flowing' && !S.preview) return;
+      var k = K(l.row, l.col);
+      if (!leakMap[k]) leakMap[k] = [];
+      leakMap[k].push(l.port);
+    });
+
+    var frame = S.phase === 'flowing' ? S.flowStep % 4 : 3;
+    var html = '';
+
+    for (var r = 0; r < LEVEL.rows; r++) {
+      for (var c = 0; c < LEVEL.cols; c++) {
+        var key = K(r, c);
+        var t = terrainAt(r, c);
+        var pipe = S.pipes[key];
+        var wet = !!watered[key];
+        var bg = wet ? (S.phase === 'result' ? TERRAIN.irrigated : TERRAIN.wet) : (TERRAIN[t.type] || TERRAIN.farmland);
+
+        html += '<div class="cell' + (wet ? ' watered' : '') + '" data-r="' + r + '" data-c="' + c + '">';
+        html += '<img class="terrain" alt="" src="' + bg + '">';
+        if (pipe) {
+          html += '<img class="pipe" alt="" src="' + PIPE_IMG[pipe.pipeId] + '">';
+          if (wet) html += '<img class="water" alt="" src="' + WATER[pipe.pipeId][frame] + '">';
+        }
+        if (S.dragging && !pipe && t.placeable) {
+          html += '<img class="hl" alt="" src="' + HL_AVAILABLE + '">';
+        }
+        if (t.type === 'spring') {
+          LEVEL.spring.outPorts.forEach(function (p) {
+            html += '<span class="sport ' + p.toLowerCase() + '"></span>';
+          });
+        }
+        (leakMap[key] || []).forEach(function (p) {
+          html += '<span class="leak ' + p.toLowerCase() + '">!</span>';
+        });
+        html += '</div>';
+      }
+    }
+    el.board.innerHTML = html;
+  }
+
+  function renderHand() {
+    var cur = currentPipe();
+    el.currentPipe.innerHTML = cur
+      ? '<img alt="" src="' + PIPE_IMG[cur] + '">'
+      : '<span class="empty">已用完</span>';
+    el.currentPipe.classList.toggle('dragging', S.dragging);
+    el.pipeName.textContent = cur ? PIPE_NAME[cur] : '可拾回组件';
+
+    var html = '';
+    [1, 2, 3].forEach(function (offset, index) {
+      var id = S.queue[offset];
+      html += '<div class="next"><span class="qnum">' + (index + 1) + '</span>';
+      html += id ? '<img alt="" src="' + PIPE_IMG[id] + '">' : '<span class="empty-next"></span>';
+      html += '</div>';
+    });
+    el.nextRow.innerHTML = html;
+
+    var playing = S.phase === 'playing';
+    el.discardBtn.disabled = !playing || S.discards <= 0 || !cur;
+    el.discardBtn.textContent = '弃件 ' + S.discards;
+
+    el.previewBtn.disabled = !playing;
+    el.previewBtn.classList.toggle('active', S.preview);
+    var cool = Math.max(0, Math.ceil((S.readyAt - Date.now()) / 1000));
+    if (S.preview) el.previewBtn.textContent = '关闭预演';
+    else if (cool > 0) el.previewBtn.textContent = '冷却 ' + cool + 's';
+    else el.previewBtn.textContent = '预演 ' + Math.max(0, 3 - S.previewUses);
+
+    el.waterBtn.disabled = !(S.phase === 'playing' || S.phase === 'flowing');
+    el.waterBtn.textContent = S.phase === 'flowing' ? '跳过演出' : '放水';
+  }
+
+  function renderBanner() {
+    if (S.preview) {
+      var res = liveResult();
+      el.banner.hidden = false;
+      el.banner.className = 'banner';
+      el.banner.innerHTML = '<span class="dot"></span><span>预演中 · 灌溉 ' + res.irrigated.length + '/' + IRRIGABLE_TOTAL +
+        ' 格 · 漏水 ' + res.leaks.length + ' 处 · 计时暂停</span>';
+    } else if (S.phase === 'flowing') {
+      el.banner.hidden = false;
+      el.banner.className = 'banner flowing';
+      el.banner.innerHTML = '<span class="dot"></span><span>泉水正在沿渠道推进，可点击放水按钮跳过</span>';
+    } else {
+      el.banner.hidden = true;
+    }
+  }
+
+  function modalHtml() {
+    if (S.phase === 'intro') {
+      return '<div class="modal">' +
+        '<div class="eyebrow">村民委托 · 第一章第一关</div>' +
+        '<div class="mtitle">' + LEVEL.title + '</div>' +
+        '<div class="mdesc">' + LEVEL.description + '</div>' +
+        '<div class="goals">' +
+          '<div class="goal"><div class="gv">60%</div><div class="gl">通关目标</div></div>' +
+          '<div class="goal"><div class="gv">53 秒</div><div class="gl">施工时间</div></div>' +
+          '<div class="goal"><div class="gv">零漏水</div><div class="gl">三星挑战</div></div>' +
+        '</div>' +
+        '<div class="tut"><div>1. 点击空地，或把当前组件拖入田地</div><div>2. 再点自铺组件可拾回，朝向不可旋转</div><div>3. 长按放水键预演，短按正式放水</div></div>' +
+        '<button class="pbtn" data-act="start" type="button">开始修渠</button>' +
+        '<div class="mnote">演示关卡 · 正式关卡数据可后续替换</div>' +
+        '</div>';
+    }
+    if (S.paused) {
+      return '<div class="modal compact">' +
+        '<div class="eyebrow">施工已暂停</div>' +
+        '<div class="mtitle">歇一会儿</div>' +
+        '<div class="mdesc">倒计时与棋盘操作均已暂停。</div>' +
+        '<button class="pbtn" data-act="resume" type="button">继续修渠</button>' +
+        '<button class="sbtn" data-act="restart" type="button">重新开始</button>' +
+        '<button class="tbtn" data-act="home" type="button">返回关卡说明</button>' +
+        '</div>';
+    }
+    if (S.phase === 'result' && S.final) {
+      var elapsed = LEVEL.time.base - S.timeLeft;
+      var sc = computeScore(S.final, elapsed);
+      var stars = '';
+      for (var i = 0; i < 3; i++) stars += '<span class="star' + (i < sc.stars ? ' on' : '') + '">★</span>';
+      return '<div class="modal">' +
+        '<div class="eyebrow">' + (sc.success ? '村民验收通过' : '本次施工未达标') + '</div>' +
+        '<div class="mtitle">' + (sc.success ? '活水进田啦' : '再调整一下渠道') + '</div>' +
+        '<div class="stars">' + stars + '</div>' +
+        '<div class="ring"><b>' + Math.round(sc.rate * 100) + '</b><span>%</span></div>' +
+        '<div class="rsum">灌溉 ' + S.final.irrigated.length + '/' + IRRIGABLE_TOTAL + ' 格 · 漏水 ' + S.final.leaks.length + ' 处</div>' +
+        '<div class="slist">' +
+          '<div class="srow"><span>灌溉分</span><span>+' + sc.irrScore + '</span></div>' +
+          '<div class="srow"><span>时间分</span><span>+' + sc.timeScore + '</span></div>' +
+          '<div class="srow"><span>施工分</span><span>+' + sc.buildScore + '</span></div>' +
+          '<div class="srow"><span>速通分</span><span>+' + sc.speedScore + '</span></div>' +
+          '<div class="srow total"><span>本关得分</span><span>' + sc.total + '</span></div>' +
+        '</div>' +
+        (sc.success ? '' : '<div class="rtip">提示：泉眼右侧与下侧都需要接入匹配端口。</div>') +
+        '<button class="pbtn" data-act="restart" type="button">再修一次</button>' +
+        '<button class="tbtn" data-act="home" type="button">返回关卡说明</button>' +
+        '</div>';
+    }
+    return '';
+  }
+
+  function renderModal() {
+    var html = modalHtml();
+    if (!html) { el.mask.hidden = true; el.mask.innerHTML = ''; return; }
+    el.mask.hidden = false;
+    el.mask.innerHTML = html;
+  }
+
+  function render() {
+    renderHud();
+    renderBoard();
+    renderHand();
+    renderBanner();
+    renderModal();
+  }
+
+  function stopHeartbeat() {
+    if (heartbeat) { clearInterval(heartbeat); heartbeat = null; }
+  }
+  function stopFlowTimer() {
+    if (flowTimer) { clearInterval(flowTimer); flowTimer = null; }
+  }
+
+  function startHeartbeat() {
+    stopHeartbeat();
+    heartbeat = setInterval(function () {
+      if (S.phase !== 'playing') return;
+      if (!S.paused && !S.preview) {
+        S.timeLeft = Math.max(0, S.timeLeft - 1);
+        if (S.timeLeft === 0) { beginFlow(); return; }
+      }
+      renderHud();
+      renderHand();
+    }, 1000);
+  }
+
+  function reset(toIntro) {
+    stopFlowTimer();
+    S.pipes = {};
+    S.queue = LEVEL.queue.slice();
+    S.timeLeft = LEVEL.time.base;
+    S.paused = false;
+    S.preview = false;
+    S.previewUses = 0;
+    S.readyAt = 0;
+    S.discards = 2;
+    S.discarded = [];
+    S.final = null;
+    S.flowStep = 0;
+    S.dragging = false;
+    S.longPressFired = false;
+    S.phase = toIntro ? 'intro' : 'playing';
+    el.ghost.hidden = true;
+    if (S.phase === 'playing') startHeartbeat(); else stopHeartbeat();
+    render();
+  }
+
+  function beginFlow() {
+    if (S.phase !== 'playing') return;
+    S.preview = false;
+    S.paused = false;
+    S.final = simulate(S.pipes);
+    S.flowStep = 0;
+    S.phase = 'flowing';
+    stopFlowTimer();
+    flowTimer = setInterval(function () {
+      S.flowStep++;
+      var need = Math.max(14, S.final.flowOrder.length + 4);
+      if (S.flowStep >= need) {
+        stopFlowTimer();
+        S.phase = 'result';
+        stopHeartbeat();
+        render();
+        return;
+      }
+      renderBoard();
+      renderBanner();
+      renderHud();
+    }, 140);
+    render();
+  }
+
+  function placePipe(r, c) {
+    if (S.phase !== 'playing' || S.paused || S.preview) return;
+    var id = currentPipe();
+    if (!id) { return; }
+    var t = terrainAt(r, c);
+    var key = K(r, c);
+    if (!t.placeable) return;
+    if (S.pipes[key]) return;
+    S.pipes[key] = { row: r, col: c, pipeId: id };
+    S.queue.shift();
+    render();
+  }
+
+  function pickUp(key, pipe) {
+    if (S.phase !== 'playing' || S.paused || S.preview) return;
+    delete S.pipes[key];
+    S.queue.unshift(pipe.pipeId);
+    render();
+  }
+
+  function discard() {
+    if (S.phase !== 'playing' || S.paused || S.preview) return;
+    if (!currentPipe() || S.discards <= 0) return;
+    S.discarded.push(S.queue.shift());
+    S.discards--;
+    render();
+  }
+
+  function startPreview() {
+    if (S.phase !== 'playing' || S.paused || S.preview) return false;
+    if (S.previewUses >= 3 && Date.now() < S.readyAt) return false;
+    if (S.previewUses >= 2) S.readyAt = Date.now() + 5000;
+    S.previewUses++;
+    S.preview = true;
+    render();
+    return true;
+  }
+
+  function stopPreview() {
+    if (!S.preview) return;
+    S.preview = false;
+    render();
+  }
+
+  el.board.addEventListener('click', function (e) {
+    var cell = e.target.closest ? e.target.closest('.cell') : null;
+    if (!cell) return;
+    if (Date.now() < S.suppressClickUntil) return;
+    var r = Number(cell.getAttribute('data-r'));
+    var c = Number(cell.getAttribute('data-c'));
+    var key = K(r, c);
+    if (S.pipes[key]) pickUp(key, S.pipes[key]);
+    else placePipe(r, c);
+  });
+
+  el.pauseBtn.addEventListener('click', function () {
+    if (S.phase !== 'playing') return;
+    S.paused = true;
+    render();
+  });
+
+  el.discardBtn.addEventListener('click', discard);
+
+  el.previewBtn.addEventListener('click', function () {
+    if (S.preview) stopPreview();
+    else startPreview();
+  });
+
+  var pressTimer = null;
+
+  el.waterBtn.addEventListener('pointerdown', function () {
+    if (S.phase !== 'playing') return;
+    S.longPressFired = false;
+    pressTimer = setTimeout(function () {
+      S.longPressFired = true;
+      if (!startPreview()) S.longPressFired = false;
+    }, 480);
+  });
+
+  function clearPress() {
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+  }
+
+  el.waterBtn.addEventListener('pointerup', function () {
+    clearPress();
+    if (S.longPressFired) {
+      S.longPressFired = false;
+      S.suppressWaterClick = true;
+      stopPreview();
+      setTimeout(function () { S.suppressWaterClick = false; }, 400);
+    }
+  });
+  el.waterBtn.addEventListener('pointercancel', clearPress);
+  el.waterBtn.addEventListener('pointerleave', clearPress);
+
+  el.waterBtn.addEventListener('click', function (e) {
+    if (S.suppressWaterClick) { e.preventDefault(); return; }
+    if (S.phase === 'flowing') {
+      stopFlowTimer();
+      S.phase = 'result';
+      stopHeartbeat();
+      render();
+      return;
+    }
+    if (S.phase === 'playing') beginFlow();
+  });
+
+  var dragStart = { x: 0, y: 0 };
+
+  el.currentPipe.addEventListener('pointerdown', function (e) {
+    if (S.phase !== 'playing' || S.paused || S.preview) return;
+    if (!currentPipe()) return;
+    e.preventDefault();
+    S.dragging = true;
+    dragStart.x = e.clientX;
+    dragStart.y = e.clientY;
+    el.ghost.src = PIPE_IMG[currentPipe()];
+    el.ghost.hidden = false;
+    el.ghost.style.left = (e.clientX - 38) + 'px';
+    el.ghost.style.top = (e.clientY - 38) + 'px';
+    renderBoard();
+    renderHand();
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!S.dragging) return;
+    el.ghost.style.left = (e.clientX - 38) + 'px';
+    el.ghost.style.top = (e.clientY - 38) + 'px';
+    e.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!S.dragging) return;
+    S.dragging = false;
+    el.ghost.hidden = true;
+    var moved = Math.abs(e.clientX - dragStart.x) > 8 || Math.abs(e.clientY - dragStart.y) > 8;
+    if (moved) {
+      var rect = el.board.getBoundingClientRect();
+      var cw = rect.width / LEVEL.cols;
+      var ch = rect.height / LEVEL.rows;
+      var c = Math.floor((e.clientX - rect.left) / cw);
+      var r = Math.floor((e.clientY - rect.top) / ch);
+      if (r >= 0 && r < LEVEL.rows && c >= 0 && c < LEVEL.cols) placePipe(r, c);
+      S.suppressClickUntil = Date.now() + 350;
+    }
+    render();
+  });
+
+  el.mask.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'start') {
+      S.phase = 'playing';
+      startHeartbeat();
+      render();
+    } else if (act === 'resume') {
+      S.paused = false;
+      render();
+    } else if (act === 'restart') {
+      reset(false);
+    } else if (act === 'home') {
+      reset(true);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && S.phase === 'playing' && !S.paused) {
+      S.paused = true;
+      render();
+    }
+  });
+
+  el.levelName.textContent = '第一章 · ' + LEVEL.title;
+  el.chName.textContent = LEVEL.challenge;
+  reset(true);
+})();
+</script>
+</body>
+</html>

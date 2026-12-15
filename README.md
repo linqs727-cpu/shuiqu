@@ -35,6 +35,10 @@ miniapp-demo/
 │   └── pages/index/            # 游戏主界面（index.tsx + index.scss）
 ├── release/
 │   └── 水渠大作战-单文件版.html   # 独立单页版，素材全部内联，双击即玩
+├── tools/
+│   ├── build-single-file.ps1   # 单文件版构建脚本（无第三方依赖）
+│   └── single-file/
+│       └── template.html       # 单文件版模板（含 __ASSET_JSON__ 占位符）
 ├── project.config.json         # 微信开发者工具项目配置
 ├── babel.config.js
 ├── tsconfig.json
@@ -70,6 +74,7 @@ npm install --registry=https://registry.npmmirror.com
 | `npm run dev:h5` | H5 持续编译（watch） | 未验证 |
 | `npm run build:weapp` | 编译微信小程序到 `dist/weapp/` | 未验证 |
 | `npm run dev:weapp` | 小程序持续编译（watch），配合开发者工具调试 | 未验证 |
+| `npm run build:single` | 重建 `release/` 下的单文件版 HTML | 已验证通过 |
 
 > **H5 产物的打开方式**：`dist/h5/` 是多文件结构，`index.html` 依赖同目录的 `js/`、`css/`、`static/`。直接双击未经实测，建议用任意静态服务器打开；如果只是想快速试玩，请直接用 `release/` 下的单文件版。
 
@@ -97,9 +102,22 @@ npm run build:weapp
 - 玩法规则（端口配置、BFS 水流、计分、星级）与小程序版保持一致
 - 为控制体积，地形图从 1024px 压缩到 64px（最近邻缩放，像素风无损）
 
-因为资源已内联，这个文件的体积大部分是 base64。**要改玩法逻辑，建议改小程序版源码后重新生成**，或直接编辑 HTML 内的 `<script>` 段（逻辑部分在文件前部，base64 集中在 `var ASSETS = {...}` 一处）。
+因为资源已内联，这个文件的体积大部分是 base64。要改玩法逻辑，建议改 `tools/single-file/template.html`（逻辑与样式都在这里，`var ASSETS = {...}` 是资源占位处），然后重新构建：
 
-> 注意：单文件版的生成脚本（模板 + 资源内联）目前在仓库外，未纳入版本管理。如需长期维护两条线，建议把生成脚本补进 `tools/`。
+```powershell
+npm run build:single
+# 等价于
+powershell -ExecutionPolicy Bypass -File tools\build-single-file.ps1
+```
+
+脚本会把 `src/assets/` 下的素材重新内联并覆盖 `release/` 下的产物，可选参数：
+
+| 参数 | 默认 | 说明 |
+| --- | --- | --- |
+| `-TerrainSize` | `64` | 地块缩放边长，调大更清晰但体积上升 |
+| `-OutFile` | `release/水渠大作战-单文件版.html` | 自定义输出路径 |
+
+实现说明：脚本用 Windows 自带的 `System.Drawing` 做最近邻缩放，**不依赖任何 npm 包**，因此不需要先 `npm install`。代价是仅支持 Windows PowerShell 5.1+。修改脚本时注意保持文件为 **UTF-8 with BOM**，否则 PowerShell 5.1 会按 GBK 解析中文导致语法错误。
 
 ---
 
