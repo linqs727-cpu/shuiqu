@@ -3,3 +3,4 @@ dist/
 .temp/
 .DS_Store
 npm-debug.log*
+debug.log
