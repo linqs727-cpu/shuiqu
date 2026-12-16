@@ -26,10 +26,12 @@
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-react": "^7.29.17",
+    "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@tarojs/cli": "4.3.3",
     "@tarojs/webpack5-runner": "4.3.3",
     "@types/react": "^18.3.12",
     "babel-preset-taro": "4.3.3",
+    "react-refresh": "^0.14.2",
     "typescript": "^5.7.2"
   }
 }

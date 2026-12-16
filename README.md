@@ -79,7 +79,7 @@ npm install
 | 命令 | 作用 | 状态 |
 | --- | --- | --- |
 | `npm run build:h5` | 编译 H5 产物到 `dist/h5/` | 已验证通过 |
-| `npm run dev:h5` | H5 持续编译（watch） | 未验证 |
+| `npm run dev:h5` | H5 开发服务器（热更新），访问 `http://127.0.0.1:10086` | 已验证通过 |
 | `npm run build:weapp` | 编译微信小程序到 `dist/weapp/` | 未验证 |
 | `npm run dev:weapp` | 小程序持续编译（watch），配合开发者工具调试 | 未验证 |
 | `npm run build:single` | 重建 `release/` 下的单文件版 HTML | 已验证通过 |

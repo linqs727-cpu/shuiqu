@@ -40,7 +40,9 @@ export default defineConfig({
     }
   },
   h5: {
-    publicPath: './',
+    // 生产构建用相对路径，便于直接双击打开 dist/h5/index.html；
+    // 开发服务器必须用绝对路径，否则 webpack-dev-middleware 无法在 /xxx.js 提供资源
+    publicPath: process.env.NODE_ENV === 'production' ? './' : '/',
     staticDirectory: 'static',
     router: {
       mode: 'hash'
