@@ -4,9 +4,9 @@ export default defineAppConfig({
   ],
   window: {
     navigationBarTitleText: '水渠大作战',
-    navigationBarBackgroundColor: '#183f35',
+    navigationBarBackgroundColor: '#5ea93a',
     navigationBarTextStyle: 'white',
-    backgroundColor: '#183f35',
+    backgroundColor: '#8fd2ef',
     backgroundTextStyle: 'dark'
   }
 })

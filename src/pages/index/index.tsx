@@ -58,6 +58,10 @@ export default function Index() {
   const displayRate = displayResult.irrigatedCells.length / irrigableTotal
   const elapsedSeconds = level.time.baseSeconds - timeLeft
   const score = finalResult ? calculateScore(level, finalResult, elapsedSeconds) : null
+  const displayStars = useMemo(
+    () => calculateScore(level, displayResult, elapsedSeconds).stars,
+    [displayResult, elapsedSeconds]
+  )
 
   const visibleWaterKeys = useMemo(() => {
     if (preview) return new Set(liveResult.flowOrder)
@@ -294,7 +298,7 @@ export default function Index() {
 
       cells.push(
         <View
-          className={`board-cell${pipe ? ' has-pipe' : ''}${hasWater ? ' has-water' : ''}`}
+          className={`board-cell${pipe ? ' has-pipe' : ''}${hasWater ? ' has-water' : ''}${isSpring ? ' is-spring' : ''}`}
           key={key}
           onClick={() => handleCellClick(row, col)}
         >
@@ -327,42 +331,98 @@ export default function Index() {
 
   return (
     <View className='game-page'>
+      <View className='scene-sky'>
+        <View className='cloud cloud-one' />
+        <View className='cloud cloud-two' />
+        <View className='cloud cloud-three' />
+        <View className='scene-hill hill-far' />
+        <View className='scene-hill hill-near' />
+      </View>
+      <View className='scene-ground'>
+        <View className='grass-tuft tuft-a' />
+        <View className='grass-tuft tuft-b' />
+        <View className='grass-tuft tuft-c' />
+        <View className='flower flower-a' />
+        <View className='flower flower-b' />
+        <View className='flower flower-c' />
+        <View className='flower flower-d' />
+        <View className='flower flower-e' />
+        <View className='flower flower-f' />
+      </View>
+
       <View className='game-shell'>
         <View className='game-header'>
-          <View>
-            <View className='brand-row'>
-              <Text className='brand-title'>水渠大作战</Text>
-              <Text className='demo-badge'>DEMO</Text>
+          <View className='brand-plaque'>
+            <Text className='brand-title'>水渠大作战</Text>
+            <View className='brand-ribbon'>
+              <Text className='brand-subtitle'>修渠引水 · 灌溉良田</Text>
             </View>
-            <Text className='level-title'>第一章 · {level.title}</Text>
           </View>
           {phase === 'playing' && (
-            <Button className='pause-button' onClick={() => setPaused(true)}>暂停</Button>
+            <Button className='pause-button' onClick={() => setPaused(true)}>
+              <View className='pause-bar' />
+              <View className='pause-bar' />
+            </Button>
           )}
         </View>
 
-        <View className='hud-panel'>
-          <View className='timer-block'>
-            <Text className='hud-caption'>剩余时间</Text>
-            <Text className={`timer-value${timeLeft <= 10 && phase === 'playing' ? ' is-urgent' : ''}`}>
-              {formatTime(timeLeft)}
-            </Text>
+        <View className='hud-row'>
+          <View className='goal-bubble'>
+            <View className='goal-avatar'>
+              <View className='avatar-hat' />
+              <View className='avatar-face'>
+                <View className='avatar-eye avatar-eye-left' />
+                <View className='avatar-eye avatar-eye-right' />
+                <View className='avatar-smile' />
+              </View>
+            </View>
+            <View className='goal-bubble-body'>
+              <Text className='goal-bubble-eyebrow'>{level.title}</Text>
+              <Text className='goal-bubble-title'>本关目标</Text>
+              <Text className='goal-bubble-text'>
+                灌溉率 <Text className='goal-bubble-rate'>{Math.round(level.targets.threeStarIrrigationRate * 100)}%</Text>
+              </Text>
+            </View>
           </View>
-          <View className='rate-block'>
-            <View className='rate-heading'>
-              <Text className='hud-caption'>{phase === 'result' ? '实际灌溉率' : '预计灌溉率'}</Text>
-              <Text className='rate-value'>{Math.round(displayRate * 100)}%</Text>
+
+          <View className='hud-card'>
+            <View className='hud-stats'>
+              <View className='hud-stat hud-stat-time'>
+                <Text className='hud-caption'>剩余时间</Text>
+                <Text className={`timer-value${timeLeft <= 10 && phase === 'playing' ? ' is-urgent' : ''}`}>
+                  {formatTime(timeLeft)}
+                </Text>
+              </View>
+              <View className='hud-divider' />
+              <View className='hud-stat'>
+                <Text className='hud-caption'>{phase === 'result' ? '实际灌溉率' : '灌溉率'}</Text>
+                <View className='rate-line'>
+                  <View className='water-drop-icon' />
+                  <Text className='rate-value'>{Math.round(displayRate * 100)}%</Text>
+                </View>
+              </View>
+              <View className='hud-divider' />
+              <View className='hud-stat'>
+                <Text className='hud-caption'>三星挑战</Text>
+                <View className='hud-stars'>
+                  {[0, 1, 2].map(index => (
+                    <Text className={`hud-star${index < displayStars ? ' is-earned' : ''}`} key={index}>★</Text>
+                  ))}
+                </View>
+              </View>
             </View>
-            <View className='progress-track'>
-              <View className='progress-fill' style={{ width: `${Math.min(100, displayRate * 100)}%` }} />
-              <View className='progress-mark mark-sixty' />
-              <View className='progress-mark mark-eighty' />
-              <View className='progress-mark mark-ninety' />
-            </View>
-            <View className='progress-labels'>
-              <Text>60 通关</Text>
-              <Text>80 感谢</Text>
-              <Text>90 三星</Text>
+            <View className='hud-progress'>
+              <View className='progress-track'>
+                <View className='progress-fill' style={{ width: `${Math.min(100, displayRate * 100)}%` }} />
+                <View className='progress-mark mark-sixty' />
+                <View className='progress-mark mark-eighty' />
+                <View className='progress-mark mark-ninety' />
+              </View>
+              <View className='progress-labels'>
+                <Text>60 通关</Text>
+                <Text>80 感谢</Text>
+                <Text>90 三星</Text>
+              </View>
             </View>
           </View>
         </View>
@@ -375,18 +435,56 @@ export default function Index() {
           </Text>
         </View>
 
-        <View className='board-frame'>
-          <View
-            id='game-board'
-            className='game-board'
-            style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}
-          >
-            {cells}
+        <View className='play-row'>
+          <View className='materials-panel'>
+            <View className='materials-head'>
+              <Text className='materials-title'>剩余材料</Text>
+              <Text className='materials-count'>{queue.length}</Text>
+            </View>
+            <View className='materials-list'>
+              <View
+                className={`material-slot current-slot${dragging ? ' is-dragging' : ''}${currentPipe ? '' : ' is-empty'}`}
+                onTouchStart={handleDragStart}
+                onTouchMove={handleDragMove}
+                onTouchEnd={handleDragEnd}
+                onTouchCancel={handleDragEnd}
+              >
+                {currentPipe
+                  ? <Image className='slot-pipe-image' src={PIPE_IMAGES[currentPipe]} mode='scaleToFill' />
+                  : <Text className='empty-hand'>已用完</Text>}
+                <Text className='slot-caption'>{currentPipe ? PIPE_CONFIG[currentPipe].name : '可拾回'}</Text>
+              </View>
+              {[1, 2, 3].map((offset, index) => {
+                const pipeId = queue[offset]
+                return (
+                  <View className='material-slot next-slot' key={`${pipeId || 'empty'}-${offset}`}>
+                    <Text className='queue-number'>{index + 1}</Text>
+                    {pipeId
+                      ? <Image className='slot-pipe-image' src={PIPE_IMAGES[pipeId]} mode='scaleToFill' />
+                      : <View className='empty-next' />}
+                  </View>
+                )
+              })}
+            </View>
           </View>
-          <View className='board-corner corner-nw' />
-          <View className='board-corner corner-ne' />
-          <View className='board-corner corner-sw' />
-          <View className='board-corner corner-se' />
+
+          <View className='board-frame'>
+            <View className='fence-post post-nw' />
+            <View className='fence-post post-ne' />
+            <View className='fence-post post-sw' />
+            <View className='fence-post post-se' />
+            <View className='fence-post post-n' />
+            <View className='fence-post post-e' />
+            <View className='fence-post post-s' />
+            <View className='fence-post post-w' />
+            <View
+              id='game-board'
+              className='game-board'
+              style={{ gridTemplateColumns: `repeat(${level.cols}, 1fr)` }}
+            >
+              {cells}
+            </View>
+          </View>
         </View>
 
         {preview && (
@@ -402,73 +500,44 @@ export default function Index() {
           </View>
         )}
 
-        <View className='hand-panel'>
-          <View className='hand-heading'>
-            <Text className='hand-title'>施工组件</Text>
-            <Text className='hand-rule'>固定朝向 · 不可旋转</Text>
-          </View>
-          <View className='hand-content'>
-            <View className='current-section'>
-              <Text className='section-caption'>当前手牌</Text>
-              <View
-                className={`current-pipe${dragging ? ' is-dragging' : ''}`}
-                onTouchStart={handleDragStart}
-                onTouchMove={handleDragMove}
-                onTouchEnd={handleDragEnd}
-                onTouchCancel={handleDragEnd}
-              >
-                {currentPipe
-                  ? <Image src={PIPE_IMAGES[currentPipe]} mode='scaleToFill' />
-                  : <Text className='empty-hand'>已用完</Text>}
-              </View>
-              <Text className='pipe-name'>{currentPipe ? PIPE_CONFIG[currentPipe].name : '可拾回组件'}</Text>
-            </View>
-            <View className='queue-section'>
-              <Text className='section-caption'>后续组件</Text>
-              <View className='next-pipes'>
-                {[1, 2, 3].map((offset, index) => {
-                  const pipeId = queue[offset]
-                  return (
-                    <View className='next-pipe' key={`${pipeId || 'empty'}-${offset}`}>
-                      <Text className='queue-number'>{index + 1}</Text>
-                      {pipeId
-                        ? <Image src={PIPE_IMAGES[pipeId]} mode='scaleToFill' />
-                        : <View className='empty-next' />}
-                    </View>
-                  )
-                })}
-              </View>
-            </View>
-          </View>
-
-          <View className='action-row'>
-            <Button
-              className='action-button discard-button'
-              disabled={discardsLeft <= 0 || !currentPipe || phase !== 'playing'}
-              onClick={discardCurrent}
-            >
-              弃件 {discardsLeft}
-            </Button>
-            <Button
-              className={`action-button preview-button${preview ? ' is-active' : ''}`}
-              disabled={phase !== 'playing'}
-              onClick={() => preview ? setPreview(false) : startPreview(false)}
-            >
-              {preview ? '关闭预演' : cooldownSeconds > 0 ? `冷却 ${cooldownSeconds}s` : `预演 ${Math.max(0, 3 - previewUses)}`}
-            </Button>
-            <Button
-              className='action-button water-button'
-              disabled={phase !== 'playing' && phase !== 'flowing'}
-              onClick={handleWaterClick}
-              onLongPress={() => startPreview(true)}
-              onTouchEnd={stopLongPressPreview}
-              onTouchCancel={stopLongPressPreview}
-            >
+        <View className='action-bar'>
+          <Button
+            className='action-button wood-button discard-button'
+            disabled={discardsLeft <= 0 || !currentPipe || phase !== 'playing'}
+            onClick={discardCurrent}
+          >
+            <Text className='button-label'>弃件</Text>
+            <Text className='button-caption'>剩余 {discardsLeft} 次</Text>
+          </Button>
+          <Button
+            className='action-button water-button'
+            disabled={phase !== 'playing' && phase !== 'flowing'}
+            onClick={handleWaterClick}
+            onLongPress={() => startPreview(true)}
+            onTouchEnd={stopLongPressPreview}
+            onTouchCancel={stopLongPressPreview}
+          >
+            <View className='water-drop-shape' />
+            <Text className={`water-button-text${phase === 'flowing' ? ' is-compact' : ''}`}>
               {phase === 'flowing' ? '跳过演出' : '放水'}
-            </Button>
-          </View>
-          <Text className='operation-tip'>点击空地放置 · 再点自铺件拾回 · 长按放水键预演</Text>
+            </Text>
+          </Button>
+          <Button
+            className={`action-button wood-button preview-button${preview ? ' is-active' : ''}`}
+            disabled={phase !== 'playing'}
+            onClick={() => preview ? setPreview(false) : startPreview(false)}
+          >
+            <Text className='button-label'>{preview ? '关闭预演' : '预演'}</Text>
+            <Text className='button-caption'>
+              {preview
+                ? '点击关闭'
+                : cooldownSeconds > 0
+                  ? `冷却 ${cooldownSeconds}s`
+                  : `剩余 ${Math.max(0, 3 - previewUses)} 次`}
+            </Text>
+          </Button>
         </View>
+        <Text className='operation-tip'>点击空地放置 · 再点自铺件拾回 · 长按放水键预演</Text>
 
         <View className='footer-note'>
           <Text>演示关卡 · 弃牌堆 {discarded.length} · 已铺 {Object.keys(pipes).length}/{irrigableTotal}</Text>
@@ -480,7 +549,7 @@ export default function Index() {
           className='drag-ghost'
           style={{ left: `${dragPosition.x - 38}px`, top: `${dragPosition.y - 38}px` }}
         >
-          <Image src={PIPE_IMAGES[currentPipe]} mode='scaleToFill' />
+          <Image className='drag-ghost-image' src={PIPE_IMAGES[currentPipe]} mode='scaleToFill' />
         </View>
       )}
 
