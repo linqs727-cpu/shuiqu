@@ -274,6 +274,11 @@ export default function Index() {
         : TERRAIN_IMAGES[terrain.type as keyof typeof TERRAIN_IMAGES] || TERRAIN_IMAGES.farmland
       const cellLeaks = visibleLeaks.filter(leak => leak.row === row && leak.col === col)
 
+      // 小苗位置：用 row/col 决定 seed-spot
+      const seedX = (col * 37 + row * 13) % 70 + 5
+      const seedY = (row * 43 + col * 19) % 55 + 10
+      const showSeed = !pipe && terrain.placeable && Math.min(row, col) >= 0
+
       cells.push(
         <View
           className={`board-cell${pipe ? ' has-pipe' : ''}${hasWater ? ' has-water' : ''}`}
@@ -281,6 +286,17 @@ export default function Index() {
           onClick={() => handleCellClick(row, col)}
         >
           <Image className='terrain-image' src={terrainImage} mode='scaleToFill' />
+          {/* 像素小苗（纯 CSS） */}
+          {showSeed && (
+            <View
+              className='cell-seed'
+              style={{ left: `${seedX}%`, top: `${seedY}%` }}
+            >
+              <View className='seed-stem' />
+              <View className='seed-leaf seed-leaf-l' />
+              <View className='seed-leaf seed-leaf-r' />
+            </View>
+          )}
           {pipe && (
             <Image className='pipe-image' src={PIPE_IMAGES[pipe.pipeId]} mode='scaleToFill' />
           )}
@@ -307,46 +323,79 @@ export default function Index() {
   // 构建水池渲染：左侧水池（参考图）
   const springOnLeft = level.spring.side === 'left'
 
+  // 栅栏柱子：每边 5 根 + 四角
+  const fencePosts = []
+  const sides = 5 // 每边中间柱数
+  const total = sides * 4 + 4 // 四边 + 四角
+  for (let i = 0; i < total; i += 1) {
+    fencePosts.push(<View className='fence-post' key={i} />)
+  }
+
   return (
     <View className='game-page'>
-      {/* 像素风背景：草地 */}
-      <View className='scene-bg' />
+      {/* 天空+云+远山 */}
+      <View className='scene-sky'>
+        <View className='cloud cloud-a' />
+        <View className='cloud cloud-b' />
+        <View className='cloud cloud-c' />
+        <View className='mountain mountain-far' />
+        <View className='mountain mountain-near' />
+      </View>
+      {/* 草地 */}
+      <View className='scene-ground' />
 
       <View className='game-shell'>
-        {/* === 顶部栏：倒计时 + 角色 + 技能 + 道具 === */}
+        {/* === 顶部栏：木质牌子 === */}
         <View className='top-bar'>
-          <View className='top-timer'>
-            <Text className='top-timer-icon'>⏱</Text>
-            <Text className={`top-timer-text${timeLeft <= 10 && phase === 'playing' ? ' urgent' : ''}`}>
+          <View className='top-sign top-sign-timer'>
+            <Text className='top-sign-icon'>⏱</Text>
+            <Text className={`top-sign-text${timeLeft <= 10 && phase === 'playing' ? ' urgent' : ''}`}>
               {formatTime(timeLeft)}
             </Text>
           </View>
-          <View className='top-avatar'>
-            <Text className='top-avatar-text'>👨‍🌾</Text>
-            <Text className='top-avatar-badge'>1</Text>
+          <View className='top-sign top-sign-avatar'>
+            <Text className='top-sign-emoji'>👨‍🌾</Text>
+            <Text className='top-sign-badge'>1</Text>
           </View>
-          <View className='top-icon-skill'>
-            <Text className='top-icon-text'>🌟</Text>
-            <Text className='top-icon-label'>技能</Text>
+          <View className='top-sign top-sign-square'>
+            <Text className='top-sign-emoji'>⭐</Text>
+            <Text className='top-sign-label'>技能</Text>
           </View>
-          <View className='top-icon-item'>
-            <Text className='top-icon-text'>🎒</Text>
-            <Text className='top-icon-label'>道具</Text>
+          <View className='top-sign top-sign-square'>
+            <Text className='top-sign-emoji'>🎒</Text>
+            <Text className='top-sign-label'>道具</Text>
           </View>
         </View>
 
         {/* === 棋盘区域：水池 + 田地 === */}
         <View className='board-area'>
+          {/* 水池：方形石框 */}
           {springOnLeft && (
-            <View className='spring-deco spring-left'>
-              <View className='spring-pool'>
-                <View className='spring-water' />
-                <View className='spring-outlet' />
+            <View className='spring-block'>
+              <View className='spring-stone-frame'>
+                {/* 石框：上/下/左/右 + 4角 */}
+                <View className='stone stone-top-l' />
+                <View className='stone stone-top' />
+                <View className='stone stone-top-r' />
+                <View className='stone stone-left' />
+                <View className='stone stone-water'>
+                  <View className='spring-inner-water' />
+                  <View className='spring-wave spring-wave-a' />
+                  <View className='spring-wave spring-wave-b' />
+                </View>
+                <View className='stone stone-right' />
+                <View className='stone stone-bot-l' />
+                <View className='stone stone-bot' />
+                <View className='stone stone-bot-r' />
+                {/* 出水口（右边中间） */}
+                <View className='spring-spout' />
               </View>
             </View>
           )}
 
+          {/* 棋盘 + 栅栏 */}
           <View className='board-frame'>
+            {fencePosts}
             <View
               id='game-board'
               className='game-board'
