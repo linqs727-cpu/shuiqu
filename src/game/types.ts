@@ -48,8 +48,13 @@ export interface LevelData {
     type: 'zero_leak'
     label: string
   }
-  spring: CellCoord & {
+  /** 水池/水源位置，可以在棋盘边界之外（row/col 可为负或 == rows/cols） */
+  spring: {
+    row: number
+    col: number
     outPorts: Port[]
+    /** 水池视觉位置相对棋盘的布局：top/left/right/bottom */
+    side: 'top' | 'left' | 'right' | 'bottom'
   }
   terrain: TerrainCell[]
   preplacedPipes: PlacedPipe[]
@@ -66,8 +71,11 @@ export interface WaterResult {
   visitedPipes: string[]
   irrigatedCells: string[]
   leaks: LeakPoint[]
+  /** 是否形成"从水池起点连通到至少一条管道"——新规则只要求起点连通 */
   reservoirConnected: boolean
   flowOrder: string[]
+  /** 起点连通的管道（用于判断有效供水链路） */
+  startConnected: boolean
 }
 
 export interface ScoreResult {
@@ -80,4 +88,11 @@ export interface ScoreResult {
   constructionScore: number
   speedScore: number
   challengePassed: boolean
+}
+
+/** 单步撤销操作记录 */
+export interface UndoRecord {
+  row: number
+  col: number
+  pipeId: PipeId
 }

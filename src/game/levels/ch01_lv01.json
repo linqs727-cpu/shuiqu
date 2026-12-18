@@ -3,15 +3,15 @@
   "chapter": 1,
   "levelNumber": 1,
   "title": "初到田埂",
-  "description": "用固定朝向的管道连接泉眼两侧，让水流覆盖整片演示田。",
-  "rows": 4,
-  "cols": 4,
+  "description": "左侧水池为起点，用管道覆盖整片田地。",
+  "rows": 7,
+  "cols": 7,
   "coordinateBase": 0,
   "irrigationMode": "pipe_cell",
   "time": {
-    "baseSeconds": 53,
-    "threeStarSeconds": 37,
-    "speedRunSeconds": 21
+    "baseSeconds": 90,
+    "threeStarSeconds": 60,
+    "speedRunSeconds": 30
   },
   "targets": {
     "passIrrigationRate": 0.6,
@@ -23,44 +23,32 @@
     "label": "零漏水"
   },
   "spring": {
-    "row": 0,
-    "col": 0,
-    "outPorts": ["E", "S"]
+    "row": 3,
+    "col": -1,
+    "outPorts": ["E"],
+    "side": "left"
   },
   "terrain": [
     {
-      "row": 0,
-      "col": 0,
-      "type": "spring",
+      "row": 3,
+      "col": 5,
+      "type": "rock",
       "placeable": false,
       "irrigable": false
     }
   ],
   "preplacedPipes": [],
   "initialQueue": [
-    "P01", "P01", "P09", "P08", "P01",
-    "P11", "P10", "P01", "P09", "P08",
-    "P01", "P01", "P10", "P02", "P02"
+    "P01", "P01", "P08", "P09", "P11",
+    "P01", "P01", "P10", "P02", "P02",
+    "P03", "P04", "P05", "P06", "P07",
+    "P01", "P09", "P10", "P08", "P11",
+    "P01", "P01", "P02", "P02", "P03"
   ],
-  "standardSolution": [
-    { "row": 0, "col": 1, "pipeId": "P01", "source": "player" },
-    { "row": 0, "col": 2, "pipeId": "P01", "source": "player" },
-    { "row": 0, "col": 3, "pipeId": "P09", "source": "player" },
-    { "row": 1, "col": 3, "pipeId": "P08", "source": "player" },
-    { "row": 1, "col": 2, "pipeId": "P01", "source": "player" },
-    { "row": 1, "col": 1, "pipeId": "P11", "source": "player" },
-    { "row": 2, "col": 1, "pipeId": "P10", "source": "player" },
-    { "row": 2, "col": 2, "pipeId": "P01", "source": "player" },
-    { "row": 2, "col": 3, "pipeId": "P09", "source": "player" },
-    { "row": 3, "col": 3, "pipeId": "P08", "source": "player" },
-    { "row": 3, "col": 2, "pipeId": "P01", "source": "player" },
-    { "row": 3, "col": 1, "pipeId": "P01", "source": "player" },
-    { "row": 3, "col": 0, "pipeId": "P10", "source": "player" },
-    { "row": 2, "col": 0, "pipeId": "P02", "source": "player" },
-    { "row": 1, "col": 0, "pipeId": "P02", "source": "player" }
-  ],
+  "standardSolution": [],
   "notes": [
-    "演示关卡：交付包未提供正式逐格标准解，本关卡用于验证核心玩法。",
-    "通水管道所在的田地块计入灌溉，空田不会被相邻水流直接灌溉。"
+    "水池独立于棋盘，出水方向 E 朝向田地第一列。",
+    "水渠必须从水池出水口开始铺设，不需要连回。",
+    "尽可能覆盖整片田地是核心目标。"
   ]
 }
