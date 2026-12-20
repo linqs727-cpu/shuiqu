@@ -1,0 +1,20 @@
+{
+  "role_shi": "assets/characters/ashi.png",
+  "role_ten": "assets/characters/aten.png",
+  "role_real": "assets/characters/areal.png",
+  "role_market": "assets/characters/amarket.png",
+  "tree": "assets/terrain/tree.png",
+  "house": "assets/terrain/house.png",
+  "spring": "assets/terrain/spring.png",
+  "pool": "assets/terrain/pool.png",
+  "dry": "assets/terrain/dry_farmland.png",
+  "high": "assets/terrain/high_ground.png",
+  "bomb": "assets/items/bomb.png",
+  "time": "assets/items/hourglass.png",
+  "hammer": "assets/items/hammer.png",
+  "cart": "assets/items/cart.png",
+  "wrench": "assets/items/wrench.png",
+  "cross": "assets/items/cross_pipe.png",
+  "stash": "assets/items/stash_skill.png",
+  "compass": "assets/items/compass.png"
+}

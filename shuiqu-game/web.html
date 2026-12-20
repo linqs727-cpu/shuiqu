@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>水渠大作战 · 浏览器预览</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas#game { display: block; background: #253c2c; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game" role="application" tabindex="0" aria-label="水渠大作战游戏画布"></canvas>
+<script>
+// 微信小游戏 wx API 的最小浏览器垫片 + 极简 CommonJS 加载器（仅本地预览用）
+;(function () {
+  const canvas = document.getElementById('game')
+  const params = new URLSearchParams(location.search)
+  const lockW = Number(params.get('w')) || 0
+  const lockH = Number(params.get('h')) || 0
+  // 仅浏览器预览：?reset=1 清空本地存档，便于从全新村庄开始验收
+  if (params.get('reset')) {
+    try { localStorage.removeItem('wx_shuiqu_battle_save_v3_demo'); localStorage.removeItem('wx_shuiqu_battle_save_v2_demo') } catch (e) { /* ignore */ }
+  }
+
+  function fit() {
+    if (lockW && lockH) {
+      canvas.style.width = lockW + 'px'
+      canvas.style.height = lockH + 'px'
+      return
+    }
+    const vw = window.innerWidth, vh = window.innerHeight
+    const s = Math.min(vw / 390, vh / 845)
+    canvas.style.width = Math.floor(390 * s) + 'px'
+    canvas.style.height = Math.floor(845 * s) + 'px'
+  }
+  fit()
+
+  let mainCanvasGiven = false
+  const touchStartHandlers = []
+  const touchMoveHandlers = []
+  const touchEndHandlers = []
+  const touchCancelHandlers = []
+  const hideHandlers = []
+  const showHandlers = []
+  const resizeHandlers = []
+
+  const wx = {
+    createCanvas() {
+      if (!mainCanvasGiven) { mainCanvasGiven = true; return canvas }
+      return document.createElement('canvas')
+    },
+    createImage() { return new Image() },
+    getSystemInfoSync() {
+      const rect = canvas.getBoundingClientRect()
+      return {
+        windowWidth: parseFloat(canvas.style.width) || rect.width,
+        windowHeight: parseFloat(canvas.style.height) || rect.height,
+        pixelRatio: window.devicePixelRatio || 1,
+        safeArea: { top: 0, left: 0, width: rect.width, height: rect.height },
+      }
+    },
+    getStorageSync(key) {
+      try {
+        const s = localStorage.getItem('wx_' + key)
+        return s == null ? '' : JSON.parse(s)
+      } catch (e) { return '' }
+    },
+    setStorageSync(key, val) {
+      try { localStorage.setItem('wx_' + key, JSON.stringify(val)) } catch (e) { /* ignore */ }
+    },
+    onTouchStart(cb) { touchStartHandlers.push(cb) },
+    onTouchMove(cb) { touchMoveHandlers.push(cb) },
+    onTouchEnd(cb) { touchEndHandlers.push(cb) },
+    onTouchCancel(cb) { touchCancelHandlers.push(cb) },
+    onHide(cb) { hideHandlers.push(cb) },
+    onShow(cb) { showHandlers.push(cb) },
+    onWindowResize(cb) { resizeHandlers.push(cb) },
+  }
+  window.wx = wx
+
+  function toCanvasPoint(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect()
+    return { clientX: clientX - rect.left, clientY: clientY - rect.top }
+  }
+  function fire(handlers, pt, type) {
+    const t = { clientX: pt.clientX, clientY: pt.clientY }
+    const e = { touches: type === 'end' || type === 'cancel' ? [] : [t], changedTouches: [t] }
+    for (const cb of handlers) cb(e)
+  }
+
+  // 触摸优先，桌面回退鼠标
+  canvas.addEventListener('touchstart', (ev) => {
+    ev.preventDefault()
+    const t = ev.touches[0]
+    fire(touchStartHandlers, toCanvasPoint(t.clientX, t.clientY), 'start')
+  }, { passive: false })
+  canvas.addEventListener('touchmove', (ev) => {
+    ev.preventDefault()
+    const t = ev.touches[0]
+    fire(touchMoveHandlers, toCanvasPoint(t.clientX, t.clientY), 'move')
+  }, { passive: false })
+  canvas.addEventListener('touchend', (ev) => {
+    ev.preventDefault()
+    const t = ev.changedTouches[0]
+    fire(touchEndHandlers, toCanvasPoint(t.clientX, t.clientY), 'end')
+  }, { passive: false })
+  canvas.addEventListener('touchcancel', () => fire(touchCancelHandlers, { clientX: 0, clientY: 0 }, 'cancel'))
+
+  let mouseDown = false
+  canvas.addEventListener('mousedown', (ev) => {
+    if (ev.button !== 0) return
+    mouseDown = true
+    fire(touchStartHandlers, toCanvasPoint(ev.clientX, ev.clientY), 'start')
+  })
+  window.addEventListener('mousemove', (ev) => {
+    if (!mouseDown) return
+    fire(touchMoveHandlers, toCanvasPoint(ev.clientX, ev.clientY), 'move')
+  })
+  window.addEventListener('mouseup', (ev) => {
+    if (!mouseDown) return
+    mouseDown = false
+    fire(touchEndHandlers, toCanvasPoint(ev.clientX, ev.clientY), 'end')
+  })
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) for (const cb of hideHandlers) cb()
+    else for (const cb of showHandlers) cb()
+  })
+  window.addEventListener('resize', () => {
+    if (!lockW && !lockH) fit()
+    for (const cb of resizeHandlers) cb({ windowWidth: parseFloat(canvas.style.width), windowHeight: parseFloat(canvas.style.height) })
+  })
+
+  // ---- 极简 CommonJS 加载器（同步 XHR，仅本地预览用）----
+  const cache = {}
+  function resolvePath(base, req) {
+    let p = req
+    if (p.startsWith('./')) {
+      const dir = base.includes('/') ? base.slice(0, base.lastIndexOf('/') + 1) : ''
+      p = dir + p.slice(2)
+    } else if (p.startsWith('../')) {
+      const dir = base.includes('/') ? base.slice(0, base.lastIndexOf('/') + 1) : ''
+      p = dir + p
+    }
+    p = p.split('/').reduce((acc, seg) => {
+      if (!seg || seg === '.') return acc
+      if (seg === '..') { acc.pop(); return acc }
+      acc.push(seg)
+      return acc
+    }, []).join('/')
+    if (!p.endsWith('.js')) p += '.js'
+    return p
+  }
+  function loadModule(p) {
+    if (cache[p]) return cache[p].exports
+    const xhr = new XMLHttpRequest()
+    xhr.open('GET', p, false)
+    xhr.send(null)
+    if (xhr.status !== 200) throw new Error('模块加载失败: ' + p + ' (' + xhr.status + ')')
+    const mod = { exports: {} }
+    cache[p] = mod
+    const fn = new Function('require', 'module', 'exports', xhr.responseText + '\n//# sourceURL=' + p)
+    fn((req) => loadModule(resolvePath(p, req)), mod, mod.exports)
+    return mod.exports
+  }
+
+  try {
+    loadModule('game.js')
+  } catch (err) {
+    console.error(err)
+    document.body.innerHTML = '<pre style="color:#f66;padding:20px;white-space:pre-wrap">' + err.stack + '</pre>'
+  }
+})()
+</script>
+</body>
+</html>

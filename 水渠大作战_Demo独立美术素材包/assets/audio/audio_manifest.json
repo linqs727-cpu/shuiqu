@@ -1,0 +1,216 @@
+{
+  "defaultEnabled": true,
+  "settingKey": "soundEnabled",
+  "masterGainReference": 0.45,
+  "source": "第17版HTML实时合成的音色、音高与时长参数离线渲染（非浏览器采样；水流为可循环对应版本）",
+  "cueMap": {
+    "click": {
+      "path": "assets/audio/click.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 80,
+      "loop": false,
+      "peakDbFS": -28.7,
+      "trigger": "普通按钮"
+    },
+    "select": {
+      "path": "assets/audio/select.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 135,
+      "loop": false,
+      "peakDbFS": -30.7,
+      "trigger": "选择/取消目标"
+    },
+    "place": {
+      "path": "assets/audio/place.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 115,
+      "loop": false,
+      "peakDbFS": -22.4,
+      "trigger": "成功铺设"
+    },
+    "undo": {
+      "path": "assets/audio/undo.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 165,
+      "loop": false,
+      "peakDbFS": -28.0,
+      "trigger": "撤回/回收/取回"
+    },
+    "discard": {
+      "path": "assets/audio/discard.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 190,
+      "loop": false,
+      "peakDbFS": -26.6,
+      "trigger": "弃件成功"
+    },
+    "invalid": {
+      "path": "assets/audio/invalid.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 125,
+      "loop": false,
+      "peakDbFS": -28.0,
+      "trigger": "非法操作/广告加载失败"
+    },
+    "start": {
+      "path": "assets/audio/start.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 425,
+      "loop": false,
+      "peakDbFS": -23.8,
+      "trigger": "实际开始关卡"
+    },
+    "flowStart": {
+      "path": "assets/audio/flowStart.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 255,
+      "loop": false,
+      "peakDbFS": -25.6,
+      "trigger": "放水起始"
+    },
+    "win_1": {
+      "path": "assets/audio/win_1.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 705,
+      "loop": false,
+      "peakDbFS": -22.3,
+      "trigger": "一星通关"
+    },
+    "win_2": {
+      "path": "assets/audio/win_2.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 775,
+      "loop": false,
+      "peakDbFS": -22.3,
+      "trigger": "二星通关"
+    },
+    "win_3": {
+      "path": "assets/audio/win_3.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 895,
+      "loop": false,
+      "peakDbFS": -22.3,
+      "trigger": "三星通关"
+    },
+    "fail": {
+      "path": "assets/audio/fail.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 695,
+      "loop": false,
+      "peakDbFS": -25.7,
+      "trigger": "放水未达标"
+    },
+    "coin": {
+      "path": "assets/audio/coin.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 395,
+      "loop": false,
+      "peakDbFS": -23.4,
+      "trigger": "购买/扩容/金币获得"
+    },
+    "gift": {
+      "path": "assets/audio/gift.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 490,
+      "loop": false,
+      "peakDbFS": -25.2,
+      "trigger": "真实补给入包"
+    },
+    "clock": {
+      "path": "assets/audio/clock.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 95,
+      "loop": false,
+      "peakDbFS": -28.9,
+      "trigger": "剩余5至1秒各一次"
+    },
+    "time": {
+      "path": "assets/audio/time.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 465,
+      "loop": false,
+      "peakDbFS": -25.0,
+      "trigger": "沙漏成功"
+    },
+    "bomb": {
+      "path": "assets/audio/bomb.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 335,
+      "loop": false,
+      "peakDbFS": -23.4,
+      "trigger": "炸药/阿石成功"
+    },
+    "turn": {
+      "path": "assets/audio/turn.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 205,
+      "loop": false,
+      "peakDbFS": -28.2,
+      "trigger": "改向/阿实移动成功"
+    },
+    "shuffle": {
+      "path": "assets/audio/shuffle.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 385,
+      "loop": false,
+      "peakDbFS": -29.0,
+      "trigger": "推车成功"
+    },
+    "hint": {
+      "path": "assets/audio/hint.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 385,
+      "loop": false,
+      "peakDbFS": -25.6,
+      "trigger": "指南针提示"
+    },
+    "cross": {
+      "path": "assets/audio/cross.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 355,
+      "loop": false,
+      "peakDbFS": -22.5,
+      "trigger": "十字/阿十成功"
+    },
+    "revive": {
+      "path": "assets/audio/revive.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 605,
+      "loop": false,
+      "peakDbFS": -24.9,
+      "trigger": "复活成功"
+    },
+    "water_loop": {
+      "path": "assets/audio/water_loop.wav",
+      "format": "PCM WAV mono 16-bit",
+      "sampleRate": 44100,
+      "durationMs": 3000,
+      "loop": true,
+      "peakDbFS": -27.2,
+      "trigger": "真实水流动画期间循环，停止时淡出"
+    }
+  },
+  "playback": "flowStart 与 water_loop 按真实传播时长管理；win 根据星级选择；暂停/隐藏/静音停止、禁止重开结算重复响"
+}

@@ -1,0 +1,140 @@
+{
+  "version": "2026-12-20 / Demo 17",
+  "status": "Demo is offline; production target pricing separate; no real ad/cloud",
+  "demoPrices": {
+    "time": 12,
+    "bomb": 18,
+    "cross": 24,
+    "hammer": 30,
+    "compass": 36,
+    "rotate": 42,
+    "cart": 60
+  },
+  "targetPrices": {
+    "time": 40,
+    "bomb": 60,
+    "cross": 90,
+    "hammer": 120,
+    "compass": 130,
+    "rotate": 150,
+    "cart": 200
+  },
+  "inventory": {
+    "initial": 4,
+    "max": 6,
+    "expandPrice": {
+      "4": 40,
+      "5": 60
+    },
+    "itemsPerSlot": 1,
+    "restoreOnFinalFailure": true,
+    "allCarry": true,
+    "replaceRewardsBySlot": true,
+    "purchasesRequireVacancy": true
+  },
+  "firstClear": {
+    "divisor": 150,
+    "round": "floor",
+    "repeatGold": 0,
+    "demoTestGold": 500,
+    "productionTestGold": 0
+  },
+  "itemUnlockByHighestLevel": {
+    "time": 1,
+    "bomb": 2,
+    "cross": 2,
+    "hammer": 3,
+    "rotate": 3,
+    "compass": 3,
+    "cart": 3
+  },
+  "limits": {
+    "oncePerAttempt": [
+      "hammer",
+      "compass",
+      "rotate",
+      "cart"
+    ],
+    "timeExtra": 15,
+    "bombPenalty": 80,
+    "crossPenalty": 50,
+    "discardFree": 2
+  },
+  "result": {
+    "passRate": 0.6,
+    "twoStarRate": 0.8,
+    "threeStarRate": 0.9,
+    "threeStarMaxElapsedRatio": 0.7,
+    "speedRatio": 0.4,
+    "reviveMaxStars": 2,
+    "scoreFormula": "max(0,round(rate*600+max(0,(base-elapsed)/base)*200+(elapsed<=base*.4?120:0)-penalty))",
+    "base": "round(30+initialLand*1.5)"
+  },
+  "ads": {
+    "mode": "MOCK",
+    "dailyTimezone": "UTC+08:00",
+    "dailyFullScreenExposureLimit": 12,
+    "revivesPerAttempt": 2,
+    "revivesDaily": 4,
+    "reviveAddedSeconds": "max(10,round(base*.5))",
+    "supplyAfterTwoRevives": {
+      "perResult": 1,
+      "daily": 2,
+      "choose": [
+        {
+          "id": "cross",
+          "n": 2
+        },
+        {
+          "id": "bomb",
+          "n": 2
+        }
+      ]
+    },
+    "freeDaily": {
+      "time": 1,
+      "cross": 1
+    },
+    "interstitial": {
+      "startAfterLevel": 5,
+      "cooldownMs": 60000,
+      "minFinalResultsSinceLast": 3,
+      "suppressedInProtection": true
+    }
+  },
+  "protection": {
+    "consecutiveFinalFailedAttempts": 3,
+    "excludeStandardSingleLeaderboard": true
+  },
+  "rank": {
+    "progress": [
+      "clear desc",
+      "sum best stars desc",
+      "sum best score desc"
+    ],
+    "single": [
+      "score desc",
+      "ceil elapsed asc"
+    ],
+    "mockOpponents": true
+  },
+  "home": {
+    "introSeen": false,
+    "initialScreen": "village",
+    "introRole": "shi",
+    "lockFeaturesUntilFirstClear": true
+  },
+  "audio": {
+    "soundEnabled": true,
+    "reduceMotion": false,
+    "lastSecondBeeps": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "noBgMusic": true,
+    "source": "assets/audio/audio_manifest.json"
+  }
+}

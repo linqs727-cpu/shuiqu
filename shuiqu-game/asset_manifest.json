@@ -1,0 +1,2847 @@
+{
+  "note": "原图直接提取，第20版村庄及棋盘由原绘制函数导出；按钮皮肤依 CSS 栅格化（非实机截图）；独立音频依当前 Web Audio 设计离线渲染。",
+  "source": "水渠大作战_像素风可玩Demo.html / Demo 第20版（重建青禾村）",
+  "sceneLayouts": [
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 59,
+      "boardY": 36,
+      "tileSize": 45,
+      "rows": 4,
+      "cols": 4,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "W",
+          "row": 1,
+          "col": 0,
+          "edgeX": 59,
+          "edgeY": 103.5,
+          "x": 35,
+          "y": 103.5,
+          "size": 38,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 1,
+      "sourceCenterY": 103.5,
+      "bonusRow": null,
+      "land": 16,
+      "bonusConnected": false,
+      "levelId": 1,
+      "seedIndex": 0,
+      "base": "assets/scenes/level_1_4x4_264_base.png",
+      "boardTerrain": "assets/scenes/level_1_4x4_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_1_4x4_264_initial.png",
+      "fullReference": "reference/scenes/level_1_4x4_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 59,
+      "boardY": 102,
+      "tileSize": 45,
+      "rows": 4,
+      "cols": 4,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "W",
+          "row": 1,
+          "col": 0,
+          "edgeX": 59,
+          "edgeY": 169.5,
+          "x": 35,
+          "y": 169.5,
+          "size": 38,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 1,
+      "sourceCenterY": 169.5,
+      "bonusRow": null,
+      "land": 16,
+      "bonusConnected": false,
+      "levelId": 1,
+      "seedIndex": 0,
+      "base": "assets/scenes/level_1_4x4_396_base.png",
+      "boardTerrain": "assets/scenes/level_1_4x4_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_1_4x4_396_initial.png",
+      "fullReference": "reference/scenes/level_1_4x4_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 40,
+      "boardY": 36,
+      "tileSize": 30,
+      "rows": 6,
+      "cols": 6,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "E",
+          "row": 3,
+          "col": 5,
+          "edgeX": 220,
+          "edgeY": 141,
+          "x": 240.5,
+          "y": 141,
+          "size": 31,
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 3,
+      "sourceCenterY": 141,
+      "bonusRow": null,
+      "land": 18,
+      "bonusConnected": false,
+      "levelId": 2,
+      "seedIndex": 1,
+      "base": "assets/scenes/level_2_6x6_264_base.png",
+      "boardTerrain": "assets/scenes/level_2_6x6_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_2_6x6_264_initial.png",
+      "fullReference": "reference/scenes/level_2_6x6_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 40,
+      "boardY": 102,
+      "tileSize": 30,
+      "rows": 6,
+      "cols": 6,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "E",
+          "row": 3,
+          "col": 5,
+          "edgeX": 220,
+          "edgeY": 207,
+          "x": 240.5,
+          "y": 207,
+          "size": 31,
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 3,
+      "sourceCenterY": 207,
+      "bonusRow": null,
+      "land": 18,
+      "bonusConnected": false,
+      "levelId": 2,
+      "seedIndex": 1,
+      "base": "assets/scenes/level_2_6x6_396_base.png",
+      "boardTerrain": "assets/scenes/level_2_6x6_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_2_6x6_396_initial.png",
+      "fullReference": "reference/scenes/level_2_6x6_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 302,
+      "boardX": 40,
+      "boardY": 61,
+      "tileSize": 30,
+      "rows": 6,
+      "cols": 6,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "N",
+          "row": 0,
+          "col": 1,
+          "edgeX": 85,
+          "edgeY": 61,
+          "x": 85,
+          "y": 41.5,
+          "size": 29,
+          "dx": 0,
+          "dy": -1
+        }
+      ],
+      "sourceRow": 0,
+      "sourceCenterY": 76,
+      "bonusRow": null,
+      "land": 26,
+      "bonusConnected": false,
+      "levelId": 3,
+      "seedIndex": 2,
+      "base": "assets/scenes/level_3_6x6_302_base.png",
+      "boardTerrain": "assets/scenes/level_3_6x6_302_board_terrain.png",
+      "initialReference": "reference/scenes/level_3_6x6_302_initial.png",
+      "fullReference": "reference/scenes/level_3_6x6_302_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 40,
+      "boardY": 108,
+      "tileSize": 30,
+      "rows": 6,
+      "cols": 6,
+      "boardWidth": 180,
+      "sources": [
+        {
+          "side": "N",
+          "row": 0,
+          "col": 1,
+          "edgeX": 85,
+          "edgeY": 108,
+          "x": 85,
+          "y": 84,
+          "size": 38,
+          "dx": 0,
+          "dy": -1
+        }
+      ],
+      "sourceRow": 0,
+      "sourceCenterY": 123,
+      "bonusRow": null,
+      "land": 26,
+      "bonusConnected": false,
+      "levelId": 3,
+      "seedIndex": 2,
+      "base": "assets/scenes/level_3_6x6_396_base.png",
+      "boardTerrain": "assets/scenes/level_3_6x6_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_3_6x6_396_initial.png",
+      "fullReference": "reference/scenes/level_3_6x6_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 42,
+      "boardY": 38,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "W",
+          "row": 2,
+          "col": 0,
+          "edgeX": 42,
+          "edgeY": 100.5,
+          "x": 20.5,
+          "y": 100.5,
+          "size": 33,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 2,
+      "sourceCenterY": 100.5,
+      "bonusRow": null,
+      "land": 31,
+      "bonusConnected": false,
+      "levelId": 4,
+      "seedIndex": 3,
+      "base": "assets/scenes/level_4_7x7_264_base.png",
+      "boardTerrain": "assets/scenes/level_4_7x7_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_4_7x7_264_initial.png",
+      "fullReference": "reference/scenes/level_4_7x7_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 42,
+      "boardY": 104,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "W",
+          "row": 2,
+          "col": 0,
+          "edgeX": 42,
+          "edgeY": 166.5,
+          "x": 20.5,
+          "y": 166.5,
+          "size": 33,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 2,
+      "sourceCenterY": 166.5,
+      "bonusRow": null,
+      "land": 31,
+      "bonusConnected": false,
+      "levelId": 4,
+      "seedIndex": 3,
+      "base": "assets/scenes/level_4_7x7_396_base.png",
+      "boardTerrain": "assets/scenes/level_4_7x7_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_4_7x7_396_initial.png",
+      "fullReference": "reference/scenes/level_4_7x7_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 302,
+      "boardX": 42,
+      "boardY": 63,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "S",
+          "row": 6,
+          "col": 1,
+          "edgeX": 79.5,
+          "edgeY": 238,
+          "x": 79.5,
+          "y": 262,
+          "size": 38,
+          "dx": 0,
+          "dy": 1
+        }
+      ],
+      "sourceRow": 6,
+      "sourceCenterY": 225.5,
+      "bonusRow": null,
+      "land": 32,
+      "bonusConnected": false,
+      "levelId": 5,
+      "seedIndex": 4,
+      "base": "assets/scenes/level_5_7x7_302_base.png",
+      "boardTerrain": "assets/scenes/level_5_7x7_302_board_terrain.png",
+      "initialReference": "reference/scenes/level_5_7x7_302_initial.png",
+      "fullReference": "reference/scenes/level_5_7x7_302_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 42,
+      "boardY": 110,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "S",
+          "row": 6,
+          "col": 1,
+          "edgeX": 79.5,
+          "edgeY": 285,
+          "x": 79.5,
+          "y": 309,
+          "size": 38,
+          "dx": 0,
+          "dy": 1
+        }
+      ],
+      "sourceRow": 6,
+      "sourceCenterY": 272.5,
+      "bonusRow": null,
+      "land": 32,
+      "bonusConnected": false,
+      "levelId": 5,
+      "seedIndex": 4,
+      "base": "assets/scenes/level_5_7x7_396_base.png",
+      "boardTerrain": "assets/scenes/level_5_7x7_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_5_7x7_396_initial.png",
+      "fullReference": "reference/scenes/level_5_7x7_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 42,
+      "boardY": 38,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "E",
+          "row": 3,
+          "col": 6,
+          "edgeX": 217,
+          "edgeY": 125.5,
+          "x": 239,
+          "y": 125.5,
+          "size": 34,
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 3,
+      "sourceCenterY": 125.5,
+      "bonusRow": null,
+      "land": 29,
+      "bonusConnected": false,
+      "levelId": 6,
+      "seedIndex": 5,
+      "base": "assets/scenes/level_6_7x7_264_base.png",
+      "boardTerrain": "assets/scenes/level_6_7x7_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_6_7x7_264_initial.png",
+      "fullReference": "reference/scenes/level_6_7x7_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 42,
+      "boardY": 104,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "E",
+          "row": 3,
+          "col": 6,
+          "edgeX": 217,
+          "edgeY": 191.5,
+          "x": 239,
+          "y": 191.5,
+          "size": 34,
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 3,
+      "sourceCenterY": 191.5,
+      "bonusRow": null,
+      "land": 29,
+      "bonusConnected": false,
+      "levelId": 6,
+      "seedIndex": 5,
+      "base": "assets/scenes/level_6_7x7_396_base.png",
+      "boardTerrain": "assets/scenes/level_6_7x7_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_6_7x7_396_initial.png",
+      "fullReference": "reference/scenes/level_6_7x7_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 42,
+      "boardY": 38,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "W",
+          "row": 2,
+          "col": 0,
+          "edgeX": 42,
+          "edgeY": 100.5,
+          "x": 20.5,
+          "y": 100.5,
+          "size": 33,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 2,
+      "sourceCenterY": 100.5,
+      "bonusRow": null,
+      "land": 36,
+      "bonusConnected": false,
+      "levelId": 7,
+      "seedIndex": 6,
+      "base": "assets/scenes/level_7_7x7_264_base.png",
+      "boardTerrain": "assets/scenes/level_7_7x7_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_7_7x7_264_initial.png",
+      "fullReference": "reference/scenes/level_7_7x7_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 42,
+      "boardY": 104,
+      "tileSize": 25,
+      "rows": 7,
+      "cols": 7,
+      "boardWidth": 175,
+      "sources": [
+        {
+          "side": "W",
+          "row": 2,
+          "col": 0,
+          "edgeX": 42,
+          "edgeY": 166.5,
+          "x": 20.5,
+          "y": 166.5,
+          "size": 33,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 2,
+      "sourceCenterY": 166.5,
+      "bonusRow": null,
+      "land": 36,
+      "bonusConnected": false,
+      "levelId": 7,
+      "seedIndex": 6,
+      "base": "assets/scenes/level_7_7x7_396_base.png",
+      "boardTerrain": "assets/scenes/level_7_7x7_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_7_7x7_396_initial.png",
+      "fullReference": "reference/scenes/level_7_7x7_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 302,
+      "boardX": 42,
+      "boardY": 63,
+      "tileSize": 22,
+      "rows": 8,
+      "cols": 8,
+      "boardWidth": 176,
+      "sources": [
+        {
+          "side": "S",
+          "row": 7,
+          "col": 1,
+          "edgeX": 75,
+          "edgeY": 239,
+          "x": 75,
+          "y": 263,
+          "size": 38,
+          "dx": 0,
+          "dy": 1
+        }
+      ],
+      "sourceRow": 7,
+      "sourceCenterY": 228,
+      "bonusRow": null,
+      "land": 52,
+      "bonusConnected": false,
+      "levelId": 8,
+      "seedIndex": 7,
+      "base": "assets/scenes/level_8_8x8_302_base.png",
+      "boardTerrain": "assets/scenes/level_8_8x8_302_board_terrain.png",
+      "initialReference": "reference/scenes/level_8_8x8_302_initial.png",
+      "fullReference": "reference/scenes/level_8_8x8_302_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 42,
+      "boardY": 110,
+      "tileSize": 22,
+      "rows": 8,
+      "cols": 8,
+      "boardWidth": 176,
+      "sources": [
+        {
+          "side": "S",
+          "row": 7,
+          "col": 1,
+          "edgeX": 75,
+          "edgeY": 286,
+          "x": 75,
+          "y": 310,
+          "size": 38,
+          "dx": 0,
+          "dy": 1
+        }
+      ],
+      "sourceRow": 7,
+      "sourceCenterY": 275,
+      "bonusRow": null,
+      "land": 52,
+      "bonusConnected": false,
+      "levelId": 8,
+      "seedIndex": 7,
+      "base": "assets/scenes/level_8_8x8_396_base.png",
+      "boardTerrain": "assets/scenes/level_8_8x8_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_8_8x8_396_initial.png",
+      "fullReference": "reference/scenes/level_8_8x8_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 302,
+      "boardX": 46,
+      "boardY": 67,
+      "tileSize": 21,
+      "rows": 8,
+      "cols": 8,
+      "boardWidth": 168,
+      "sources": [
+        {
+          "side": "N",
+          "row": 0,
+          "col": 4,
+          "edgeX": 140.5,
+          "edgeY": 67,
+          "x": 140.5,
+          "y": 44.5,
+          "size": 35,
+          "dx": 0,
+          "dy": -1
+        }
+      ],
+      "sourceRow": 0,
+      "sourceCenterY": 77.5,
+      "bonusRow": 5,
+      "land": 48,
+      "bonusConnected": false,
+      "levelId": 9,
+      "seedIndex": 8,
+      "base": "assets/scenes/level_9_8x8_302_base.png",
+      "boardTerrain": "assets/scenes/level_9_8x8_302_board_terrain.png",
+      "initialReference": "reference/scenes/level_9_8x8_302_initial.png",
+      "fullReference": "reference/scenes/level_9_8x8_302_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 46,
+      "boardY": 114,
+      "tileSize": 21,
+      "rows": 8,
+      "cols": 8,
+      "boardWidth": 168,
+      "sources": [
+        {
+          "side": "N",
+          "row": 0,
+          "col": 4,
+          "edgeX": 140.5,
+          "edgeY": 114,
+          "x": 140.5,
+          "y": 90,
+          "size": 38,
+          "dx": 0,
+          "dy": -1
+        }
+      ],
+      "sourceRow": 0,
+      "sourceCenterY": 124.5,
+      "bonusRow": 5,
+      "land": 48,
+      "bonusConnected": false,
+      "levelId": 9,
+      "seedIndex": 8,
+      "base": "assets/scenes/level_9_8x8_396_base.png",
+      "boardTerrain": "assets/scenes/level_9_8x8_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_9_8x8_396_initial.png",
+      "fullReference": "reference/scenes/level_9_8x8_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 264,
+      "boardX": 49,
+      "boardY": 45,
+      "tileSize": 18,
+      "rows": 9,
+      "cols": 9,
+      "boardWidth": 162,
+      "sources": [
+        {
+          "side": "W",
+          "row": 4,
+          "col": 0,
+          "edgeX": 49,
+          "edgeY": 126,
+          "x": 25,
+          "y": 126,
+          "size": 38,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 4,
+      "sourceCenterY": 126,
+      "bonusRow": 5,
+      "land": 62,
+      "bonusConnected": false,
+      "levelId": 10,
+      "seedIndex": 9,
+      "base": "assets/scenes/level_10_9x9_264_base.png",
+      "boardTerrain": "assets/scenes/level_10_9x9_264_board_terrain.png",
+      "initialReference": "reference/scenes/level_10_9x9_264_initial.png",
+      "fullReference": "reference/scenes/level_10_9x9_264_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    },
+    {
+      "width": 260,
+      "height": 396,
+      "boardX": 49,
+      "boardY": 111,
+      "tileSize": 18,
+      "rows": 9,
+      "cols": 9,
+      "boardWidth": 162,
+      "sources": [
+        {
+          "side": "W",
+          "row": 4,
+          "col": 0,
+          "edgeX": 49,
+          "edgeY": 192,
+          "x": 25,
+          "y": 192,
+          "size": 38,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "sourceRow": 4,
+      "sourceCenterY": 192,
+      "bonusRow": 5,
+      "land": 62,
+      "bonusConnected": false,
+      "levelId": 10,
+      "seedIndex": 9,
+      "base": "assets/scenes/level_10_9x9_396_base.png",
+      "boardTerrain": "assets/scenes/level_10_9x9_396_board_terrain.png",
+      "initialReference": "reference/scenes/level_10_9x9_396_initial.png",
+      "fullReference": "reference/scenes/level_10_9x9_396_full_irrigation.png",
+      "renderer": "render/chapter_renderer.js"
+    }
+  ],
+  "pipes": [
+    {
+      "id": "P01",
+      "mask": 10,
+      "ports": [
+        "E",
+        "W"
+      ],
+      "name": "horizontal",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P01_horizontal_dry.png",
+          "wet": "assets/pipes/22px/P01_horizontal_wet.png",
+          "strip": "assets/pipes/22px/P01_horizontal_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P01_horizontal_dry.png",
+          "wet": "assets/pipes/30px/P01_horizontal_wet.png",
+          "strip": "assets/pipes/30px/P01_horizontal_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P01_horizontal_dry.png",
+          "wet": "assets/pipes/45px/P01_horizontal_wet.png",
+          "strip": "assets/pipes/45px/P01_horizontal_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P01_horizontal_dry.png",
+          "wet": "assets/pipes/64px/P01_horizontal_wet.png",
+          "strip": "assets/pipes/64px/P01_horizontal_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P01_horizontal.png"
+    },
+    {
+      "id": "P02",
+      "mask": 5,
+      "ports": [
+        "N",
+        "S"
+      ],
+      "name": "vertical",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P02_vertical_dry.png",
+          "wet": "assets/pipes/22px/P02_vertical_wet.png",
+          "strip": "assets/pipes/22px/P02_vertical_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P02_vertical_dry.png",
+          "wet": "assets/pipes/30px/P02_vertical_wet.png",
+          "strip": "assets/pipes/30px/P02_vertical_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P02_vertical_dry.png",
+          "wet": "assets/pipes/45px/P02_vertical_wet.png",
+          "strip": "assets/pipes/45px/P02_vertical_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P02_vertical_dry.png",
+          "wet": "assets/pipes/64px/P02_vertical_wet.png",
+          "strip": "assets/pipes/64px/P02_vertical_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P02_vertical.png"
+    },
+    {
+      "id": "P03",
+      "mask": 15,
+      "ports": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "name": "cross",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P03_cross_dry.png",
+          "wet": "assets/pipes/22px/P03_cross_wet.png",
+          "strip": "assets/pipes/22px/P03_cross_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P03_cross_dry.png",
+          "wet": "assets/pipes/30px/P03_cross_wet.png",
+          "strip": "assets/pipes/30px/P03_cross_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P03_cross_dry.png",
+          "wet": "assets/pipes/45px/P03_cross_wet.png",
+          "strip": "assets/pipes/45px/P03_cross_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P03_cross_dry.png",
+          "wet": "assets/pipes/64px/P03_cross_wet.png",
+          "strip": "assets/pipes/64px/P03_cross_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P03_cross.png"
+    },
+    {
+      "id": "P04",
+      "mask": 14,
+      "ports": [
+        "E",
+        "S",
+        "W"
+      ],
+      "name": "t_missing_n",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P04_t_missing_n_dry.png",
+          "wet": "assets/pipes/22px/P04_t_missing_n_wet.png",
+          "strip": "assets/pipes/22px/P04_t_missing_n_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P04_t_missing_n_dry.png",
+          "wet": "assets/pipes/30px/P04_t_missing_n_wet.png",
+          "strip": "assets/pipes/30px/P04_t_missing_n_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P04_t_missing_n_dry.png",
+          "wet": "assets/pipes/45px/P04_t_missing_n_wet.png",
+          "strip": "assets/pipes/45px/P04_t_missing_n_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P04_t_missing_n_dry.png",
+          "wet": "assets/pipes/64px/P04_t_missing_n_wet.png",
+          "strip": "assets/pipes/64px/P04_t_missing_n_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P04_t_missing_n.png"
+    },
+    {
+      "id": "P05",
+      "mask": 11,
+      "ports": [
+        "N",
+        "E",
+        "W"
+      ],
+      "name": "t_missing_s",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P05_t_missing_s_dry.png",
+          "wet": "assets/pipes/22px/P05_t_missing_s_wet.png",
+          "strip": "assets/pipes/22px/P05_t_missing_s_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P05_t_missing_s_dry.png",
+          "wet": "assets/pipes/30px/P05_t_missing_s_wet.png",
+          "strip": "assets/pipes/30px/P05_t_missing_s_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P05_t_missing_s_dry.png",
+          "wet": "assets/pipes/45px/P05_t_missing_s_wet.png",
+          "strip": "assets/pipes/45px/P05_t_missing_s_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P05_t_missing_s_dry.png",
+          "wet": "assets/pipes/64px/P05_t_missing_s_wet.png",
+          "strip": "assets/pipes/64px/P05_t_missing_s_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P05_t_missing_s.png"
+    },
+    {
+      "id": "P06",
+      "mask": 7,
+      "ports": [
+        "N",
+        "S",
+        "E"
+      ],
+      "name": "t_missing_w",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P06_t_missing_w_dry.png",
+          "wet": "assets/pipes/22px/P06_t_missing_w_wet.png",
+          "strip": "assets/pipes/22px/P06_t_missing_w_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P06_t_missing_w_dry.png",
+          "wet": "assets/pipes/30px/P06_t_missing_w_wet.png",
+          "strip": "assets/pipes/30px/P06_t_missing_w_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P06_t_missing_w_dry.png",
+          "wet": "assets/pipes/45px/P06_t_missing_w_wet.png",
+          "strip": "assets/pipes/45px/P06_t_missing_w_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P06_t_missing_w_dry.png",
+          "wet": "assets/pipes/64px/P06_t_missing_w_wet.png",
+          "strip": "assets/pipes/64px/P06_t_missing_w_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P06_t_missing_w.png"
+    },
+    {
+      "id": "P07",
+      "mask": 13,
+      "ports": [
+        "N",
+        "S",
+        "W"
+      ],
+      "name": "t_missing_e",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P07_t_missing_e_dry.png",
+          "wet": "assets/pipes/22px/P07_t_missing_e_wet.png",
+          "strip": "assets/pipes/22px/P07_t_missing_e_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P07_t_missing_e_dry.png",
+          "wet": "assets/pipes/30px/P07_t_missing_e_wet.png",
+          "strip": "assets/pipes/30px/P07_t_missing_e_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P07_t_missing_e_dry.png",
+          "wet": "assets/pipes/45px/P07_t_missing_e_wet.png",
+          "strip": "assets/pipes/45px/P07_t_missing_e_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P07_t_missing_e_dry.png",
+          "wet": "assets/pipes/64px/P07_t_missing_e_wet.png",
+          "strip": "assets/pipes/64px/P07_t_missing_e_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P07_t_missing_e.png"
+    },
+    {
+      "id": "P08",
+      "mask": 9,
+      "ports": [
+        "N",
+        "W"
+      ],
+      "name": "corner_nw",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P08_corner_nw_dry.png",
+          "wet": "assets/pipes/22px/P08_corner_nw_wet.png",
+          "strip": "assets/pipes/22px/P08_corner_nw_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P08_corner_nw_dry.png",
+          "wet": "assets/pipes/30px/P08_corner_nw_wet.png",
+          "strip": "assets/pipes/30px/P08_corner_nw_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P08_corner_nw_dry.png",
+          "wet": "assets/pipes/45px/P08_corner_nw_wet.png",
+          "strip": "assets/pipes/45px/P08_corner_nw_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P08_corner_nw_dry.png",
+          "wet": "assets/pipes/64px/P08_corner_nw_wet.png",
+          "strip": "assets/pipes/64px/P08_corner_nw_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P08_corner_nw.png"
+    },
+    {
+      "id": "P09",
+      "mask": 12,
+      "ports": [
+        "S",
+        "W"
+      ],
+      "name": "corner_sw",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P09_corner_sw_dry.png",
+          "wet": "assets/pipes/22px/P09_corner_sw_wet.png",
+          "strip": "assets/pipes/22px/P09_corner_sw_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P09_corner_sw_dry.png",
+          "wet": "assets/pipes/30px/P09_corner_sw_wet.png",
+          "strip": "assets/pipes/30px/P09_corner_sw_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P09_corner_sw_dry.png",
+          "wet": "assets/pipes/45px/P09_corner_sw_wet.png",
+          "strip": "assets/pipes/45px/P09_corner_sw_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P09_corner_sw_dry.png",
+          "wet": "assets/pipes/64px/P09_corner_sw_wet.png",
+          "strip": "assets/pipes/64px/P09_corner_sw_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P09_corner_sw.png"
+    },
+    {
+      "id": "P10",
+      "mask": 3,
+      "ports": [
+        "N",
+        "E"
+      ],
+      "name": "corner_ne",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P10_corner_ne_dry.png",
+          "wet": "assets/pipes/22px/P10_corner_ne_wet.png",
+          "strip": "assets/pipes/22px/P10_corner_ne_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P10_corner_ne_dry.png",
+          "wet": "assets/pipes/30px/P10_corner_ne_wet.png",
+          "strip": "assets/pipes/30px/P10_corner_ne_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P10_corner_ne_dry.png",
+          "wet": "assets/pipes/45px/P10_corner_ne_wet.png",
+          "strip": "assets/pipes/45px/P10_corner_ne_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P10_corner_ne_dry.png",
+          "wet": "assets/pipes/64px/P10_corner_ne_wet.png",
+          "strip": "assets/pipes/64px/P10_corner_ne_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P10_corner_ne.png"
+    },
+    {
+      "id": "P11",
+      "mask": 6,
+      "ports": [
+        "S",
+        "E"
+      ],
+      "name": "corner_se",
+      "boardVariants": [
+        {
+          "size": 22,
+          "dry": "assets/pipes/22px/P11_corner_se_dry.png",
+          "wet": "assets/pipes/22px/P11_corner_se_wet.png",
+          "strip": "assets/pipes/22px/P11_corner_se_water_strip.png",
+          "frames": 11,
+          "frameWidth": 22,
+          "frameHeight": 22,
+          "frameMs": 80
+        },
+        {
+          "size": 30,
+          "dry": "assets/pipes/30px/P11_corner_se_dry.png",
+          "wet": "assets/pipes/30px/P11_corner_se_wet.png",
+          "strip": "assets/pipes/30px/P11_corner_se_water_strip.png",
+          "frames": 15,
+          "frameWidth": 30,
+          "frameHeight": 30,
+          "frameMs": 80
+        },
+        {
+          "size": 45,
+          "dry": "assets/pipes/45px/P11_corner_se_dry.png",
+          "wet": "assets/pipes/45px/P11_corner_se_wet.png",
+          "strip": "assets/pipes/45px/P11_corner_se_water_strip.png",
+          "frames": 22,
+          "frameWidth": 45,
+          "frameHeight": 45,
+          "frameMs": 80
+        },
+        {
+          "size": 64,
+          "dry": "assets/pipes/64px/P11_corner_se_dry.png",
+          "wet": "assets/pipes/64px/P11_corner_se_wet.png",
+          "strip": "assets/pipes/64px/P11_corner_se_water_strip.png",
+          "frames": 32,
+          "frameWidth": 64,
+          "frameHeight": 64,
+          "frameMs": 80
+        }
+      ],
+      "hand": "assets/pipes/hand_40px/P11_corner_se.png"
+    }
+  ],
+  "ui": {
+    "role_panel": {
+      "path": "assets/ui/role_panel.png",
+      "logicalSize": [
+        135,
+        59
+      ],
+      "fileSize": [
+        139,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#344c33",
+      "border": "#112719",
+      "b": 2,
+      "top": "#65764b",
+      "shadow": "#182d21"
+    },
+    "skill_panel": {
+      "path": "assets/ui/skill_panel.png",
+      "logicalSize": [
+        123,
+        59
+      ],
+      "fileSize": [
+        127,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#344c33",
+      "border": "#112719",
+      "b": 2,
+      "top": "#65764b",
+      "shadow": "#182d21"
+    },
+    "skill_panel_active": {
+      "path": "assets/ui/skill_panel_active.png",
+      "logicalSize": [
+        123,
+        59
+      ],
+      "fileSize": [
+        127,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#57623e",
+      "border": "#112719",
+      "b": 2,
+      "top": "#65764b",
+      "shadow": "#182d21",
+      "innerOutline": "#f8da72"
+    },
+    "skill_panel_used": {
+      "path": "assets/ui/skill_panel_used.png",
+      "logicalSize": [
+        123,
+        59
+      ],
+      "fileSize": [
+        127,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#344c33",
+      "border": "#112719",
+      "b": 2,
+      "top": "#65764b",
+      "shadow": "#182d21",
+      "alpha": 0.55
+    },
+    "timer_panel": {
+      "path": "assets/ui/timer_panel.png",
+      "logicalSize": [
+        108,
+        59
+      ],
+      "fileSize": [
+        112,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#182e22",
+      "border": "#112719",
+      "b": 2,
+      "top": "#65764b",
+      "shadow": "#182d21"
+    },
+    "portrait_frame": {
+      "path": "assets/ui/portrait_frame.png",
+      "logicalSize": [
+        40,
+        48
+      ],
+      "fileSize": [
+        44,
+        52
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#b1976e",
+      "b": 2,
+      "border": "#c7ab76"
+    },
+    "hud_background": {
+      "path": "assets/ui/hud_background.png",
+      "logicalSize": [
+        390,
+        132
+      ],
+      "fileSize": [
+        394,
+        136
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "gradient": [
+        "#2a452e",
+        "#243c2b"
+      ],
+      "bottomBorder": "#162b1e",
+      "bottomBorderH": 3
+    },
+    "item_slot": {
+      "path": "assets/ui/item_slot.png",
+      "logicalSize": [
+        58,
+        49
+      ],
+      "fileSize": [
+        62,
+        53
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#694f34",
+      "border": "#1c2c1e",
+      "b": 2,
+      "top": "#aa8753",
+      "bottom": "#4e392b",
+      "bottomH": 3
+    },
+    "item_slot_active": {
+      "path": "assets/ui/item_slot_active.png",
+      "logicalSize": [
+        58,
+        49
+      ],
+      "fileSize": [
+        62,
+        53
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#57623e",
+      "border": "#1c2c1e",
+      "b": 2,
+      "top": "#aa8753",
+      "bottom": "#4e392b",
+      "bottomH": 3,
+      "innerOutline": "#f8da72"
+    },
+    "item_slot_disabled": {
+      "path": "assets/ui/item_slot_disabled.png",
+      "logicalSize": [
+        58,
+        49
+      ],
+      "fileSize": [
+        62,
+        53
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#694f34",
+      "border": "#1c2c1e",
+      "b": 2,
+      "top": "#aa8753",
+      "bottom": "#4e392b",
+      "bottomH": 3,
+      "alpha": 0.5
+    },
+    "quantity_badge": {
+      "path": "assets/ui/quantity_badge.png",
+      "logicalSize": [
+        14,
+        16
+      ],
+      "fileSize": [
+        18,
+        20
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#d5b16a",
+      "border": "#604226",
+      "b": 1
+    },
+    "stash_preview_slot": {
+      "path": "assets/ui/stash_preview_slot.png",
+      "logicalSize": [
+        23,
+        23
+      ],
+      "fileSize": [
+        27,
+        27
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#f1daac",
+      "border": "#a17b41",
+      "b": 1
+    },
+    "dialogue_background": {
+      "path": "assets/ui/dialogue_background.png",
+      "logicalSize": [
+        390,
+        39
+      ],
+      "fileSize": [
+        394,
+        43
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#eedab0",
+      "top": "#fff2ce",
+      "topBorder": "#a17a47",
+      "topBorderH": 3,
+      "bottomBorder": "#503b27",
+      "bottomBorderH": 2
+    },
+    "speech_avatar_frame": {
+      "path": "assets/ui/speech_avatar_frame.png",
+      "logicalSize": [
+        24,
+        23
+      ],
+      "fileSize": [
+        28,
+        27
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#c59a6b",
+      "border": "#92704e",
+      "b": 1
+    },
+    "dock_background": {
+      "path": "assets/ui/dock_background.png",
+      "logicalSize": [
+        390,
+        80
+      ],
+      "fileSize": [
+        394,
+        84
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#b28756",
+      "top": "#9b7147",
+      "topH": 4,
+      "topBorder": "#e2bf82",
+      "topBorderH": 3
+    },
+    "hand_current": {
+      "path": "assets/ui/hand_current.png",
+      "logicalSize": [
+        66,
+        59
+      ],
+      "fileSize": [
+        70,
+        63
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#f3d69a",
+      "border": "#fee6a0",
+      "b": 2,
+      "outline": "#78502b",
+      "bottom": "#d4a45c",
+      "bottomH": 3,
+      "shadow": "#775131"
+    },
+    "hand_preview": {
+      "path": "assets/ui/hand_preview.png",
+      "logicalSize": [
+        53,
+        48
+      ],
+      "fileSize": [
+        57,
+        52
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#e6c58a",
+      "border": "#775232",
+      "b": 2,
+      "top": "#f9e3ad",
+      "bottom": "#c49b60",
+      "alpha": 0.88
+    },
+    "button_discard": {
+      "path": "assets/ui/button_discard.png",
+      "logicalSize": [
+        69,
+        50
+      ],
+      "fileSize": [
+        73,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "discard",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "button_discard_disabled": {
+      "path": "assets/ui/button_discard_disabled.png",
+      "logicalSize": [
+        69,
+        50
+      ],
+      "fileSize": [
+        73,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "discard",
+      "state": "disabled",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "button_water": {
+      "path": "assets/ui/button_water.png",
+      "logicalSize": [
+        70,
+        50
+      ],
+      "fileSize": [
+        74,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "water",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "button_water_disabled": {
+      "path": "assets/ui/button_water_disabled.png",
+      "logicalSize": [
+        70,
+        50
+      ],
+      "fileSize": [
+        74,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "water",
+      "state": "disabled",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "button_gold_pressed": {
+      "path": "assets/ui/button_gold_pressed.png",
+      "logicalSize": [
+        69,
+        50
+      ],
+      "fileSize": [
+        73,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "gold",
+      "state": "pressed",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "button_water_pressed": {
+      "path": "assets/ui/button_water_pressed.png",
+      "logicalSize": [
+        70,
+        50
+      ],
+      "fileSize": [
+        74,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "water",
+      "state": "pressed",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "level_tag": {
+      "path": "assets/ui/level_tag.png",
+      "logicalSize": [
+        125,
+        28
+      ],
+      "fileSize": [
+        129,
+        32
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "wood",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "help_button": {
+      "path": "assets/ui/help_button.png",
+      "logicalSize": [
+        27,
+        27
+      ],
+      "fileSize": [
+        31,
+        31
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "wood",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "result_panel": {
+      "path": "assets/ui/result_panel.png",
+      "logicalSize": [
+        340,
+        230
+      ],
+      "fileSize": [
+        344,
+        234
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#f0dcb1",
+      "border": "#67452c",
+      "b": 4,
+      "outline": "#b68e50",
+      "top": "#fff0c4",
+      "bottom": "#fff0c4"
+    },
+    "modal_close": {
+      "path": "assets/ui/modal_close.png",
+      "logicalSize": [
+        29,
+        29
+      ],
+      "fileSize": [
+        33,
+        33
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "wood",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "role_card": {
+      "path": "assets/ui/role_card.png",
+      "logicalSize": [
+        150,
+        160
+      ],
+      "fileSize": [
+        154,
+        164
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#f8e6bf",
+      "border": "#b69363",
+      "b": 2,
+      "top": "#fff0d0"
+    },
+    "role_card_selected": {
+      "path": "assets/ui/role_card_selected.png",
+      "logicalSize": [
+        150,
+        160
+      ],
+      "fileSize": [
+        154,
+        164
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#dce5bd",
+      "border": "#67834e",
+      "b": 2,
+      "top": "#fff0d0"
+    },
+    "level_card": {
+      "path": "assets/ui/level_card.png",
+      "logicalSize": [
+        280,
+        56
+      ],
+      "fileSize": [
+        284,
+        60
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "wood",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "level_card_selected": {
+      "path": "assets/ui/level_card_selected.png",
+      "logicalSize": [
+        280,
+        56
+      ],
+      "fileSize": [
+        284,
+        60
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "green",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "modal_secondary": {
+      "path": "assets/ui/modal_secondary.png",
+      "logicalSize": [
+        145,
+        42
+      ],
+      "fileSize": [
+        149,
+        46
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "wood",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "modal_primary": {
+      "path": "assets/ui/modal_primary.png",
+      "logicalSize": [
+        145,
+        42
+      ],
+      "fileSize": [
+        149,
+        46
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "green",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "result_meter": {
+      "path": "assets/ui/result_meter.png",
+      "logicalSize": [
+        280,
+        11
+      ],
+      "fileSize": [
+        284,
+        15
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#c9b28a",
+      "border": "#9b794f",
+      "b": 2
+    },
+    "result_meter_fill": {
+      "path": "assets/ui/result_meter_fill.png",
+      "logicalSize": [
+        280,
+        7
+      ],
+      "fileSize": [
+        284,
+        11
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#5b8d5a"
+    },
+    "result_stat_card": {
+      "path": "assets/ui/result_stat_card.png",
+      "logicalSize": [
+        140,
+        48
+      ],
+      "fileSize": [
+        144,
+        52
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "bg": "#e6cda0"
+    },
+    "tile_target_overlay": {
+      "path": "assets/ui/tile_target_overlay.png",
+      "logicalSize": [
+        30,
+        30
+      ],
+      "fileSize": [
+        34,
+        34
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "innerOutline": "#ffe081"
+    },
+    "tile_selected_overlay": {
+      "path": "assets/ui/tile_selected_overlay.png",
+      "logicalSize": [
+        30,
+        30
+      ],
+      "fileSize": [
+        34,
+        34
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "innerOutline": "#ffe081",
+      "innerOutlineWidth": 3
+    },
+    "last_pipe_corners": {
+      "path": "assets/ui/last_pipe_corners.png",
+      "logicalSize": [
+        30,
+        30
+      ],
+      "drawOffset": [
+        0,
+        0
+      ],
+      "usage": "仅最后普通放置件；目标模式/水流/结算隐藏。首关练习叠加 teaching_undo 图标。"
+    },
+    "button_result": {
+      "path": "assets/ui/button_result.png",
+      "logicalSize": [
+        70,
+        50
+      ],
+      "fileSize": [
+        74,
+        54
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "theme": "green",
+      "state": "normal",
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  },
+  "embedded": {
+    "role_shi": "assets/characters/ashi.png",
+    "role_ten": "assets/characters/aten.png",
+    "role_real": "assets/characters/areal.png",
+    "role_market": "assets/characters/amarket.png",
+    "tree": "assets/terrain/tree.png",
+    "house": "assets/terrain/house.png",
+    "spring": "assets/terrain/spring.png",
+    "pool": "assets/terrain/pool.png",
+    "dry": "assets/terrain/dry_farmland.png",
+    "high": "assets/terrain/high_ground.png",
+    "bomb": "assets/items/bomb.png",
+    "time": "assets/items/hourglass.png",
+    "hammer": "assets/items/hammer.png",
+    "cart": "assets/items/cart.png",
+    "wrench": "assets/items/wrench.png",
+    "cross": "assets/items/cross_pipe.png",
+    "stash": "assets/items/stash_skill.png",
+    "compass": "assets/items/compass.png"
+  },
+  "pixelIcons": {
+    "home": {
+      "path": "assets/ui/icons/home.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "shop": {
+      "path": "assets/ui/icons/shop.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "bag": {
+      "path": "assets/ui/icons/bag.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "trophy": {
+      "path": "assets/ui/icons/trophy.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "map": {
+      "path": "assets/ui/icons/map.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "play": {
+      "path": "assets/ui/icons/play.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "next": {
+      "path": "assets/ui/icons/next.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "back": {
+      "path": "assets/ui/icons/back.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "retry": {
+      "path": "assets/ui/icons/retry.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "water": {
+      "path": "assets/ui/icons/water.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "discard": {
+      "path": "assets/ui/icons/discard.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "gift": {
+      "path": "assets/ui/icons/gift.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "heart": {
+      "path": "assets/ui/icons/heart.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "video": {
+      "path": "assets/ui/icons/video.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "close": {
+      "path": "assets/ui/icons/close.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "gear": {
+      "path": "assets/ui/icons/gear.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "coin": {
+      "path": "assets/ui/icons/coin.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "book": {
+      "path": "assets/ui/icons/book.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "scroll": {
+      "path": "assets/ui/icons/scroll.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "plus": {
+      "path": "assets/ui/icons/plus.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "lock": {
+      "path": "assets/ui/icons/lock.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "check": {
+      "path": "assets/ui/icons/check.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "swap": {
+      "path": "assets/ui/icons/swap.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "motion": {
+      "path": "assets/ui/icons/motion.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "flag": {
+      "path": "assets/ui/icons/flag.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "sound_on": {
+      "path": "assets/ui/icons/sound_on.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "sound_off": {
+      "path": "assets/ui/icons/sound_off.png",
+      "size": [
+        18,
+        18
+      ]
+    },
+    "teaching_undo": {
+      "path": "assets/ui/icons/teaching_undo_icon.png",
+      "usage": "仅首关撤回练习的标记；不做底部按钮"
+    }
+  },
+  "iconSelectors": {
+    "#shopHome,#levelHome,#done,#bagHome,#supplyHome,#settingsHome,#closeModal.go-home": "home",
+    "#homeShop,#prepCancel,#bagShop,#failedSupply": "shop",
+    "#homeBag": "bag",
+    "#homeRank,#shopRank,#levelRank,#rankProgress": "trophy",
+    "#homeLevels": "map",
+    "#homeContinue,#storyStart,#prepStart,#helpOK": "play",
+    "#next,#shopContinue": "next",
+    "#shopCancel,#adCancel,#abandonRevive,#supplyBack,#replacementCancel,#rankBack": "back",
+    "#retry": "retry",
+    "#flowButton": "water",
+    "#discardButton": "discard",
+    "#homeSupply,[data-gift],#rewardSupply": "gift",
+    "#reviveAd": "heart",
+    "#supplyConfirm,[data-free],#replacementConfirm": "video",
+    "#closeModal:not(.go-home),#adError": "close",
+    "#homeSettings": "gear",
+    "#testCoins": "coin",
+    "#helpButton,#settingHelp": "book",
+    "#homeLastResult,#flowButton.result-act": "scroll",
+    "#expandBag": "plus",
+    "[data-buy].lock-buy,[data-free].reward-locked": "lock",
+    "#adComplete,[data-free].reward-claimed": "check",
+    "[data-free].reward-replace": "swap",
+    "#settingMotion": "motion",
+    "#stageButton,#rankSingle": "flag",
+    "#settingSound": "sound_on",
+    "#settingSound[aria-pressed=\"false\"]": "sound_off"
+  },
+  "buttonThemes": {
+    "wood": {
+      "edge": "#583e29",
+      "hi": "#fae1a8",
+      "mid": "#d3ab6b",
+      "low": "#9d6c40",
+      "text": "#4c301a",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/wood_normal.png",
+      "pressed": "assets/ui/buttons/wood_pressed.png",
+      "disabled": "assets/ui/buttons/wood_disabled.png"
+    },
+    "green": {
+      "edge": "#29452e",
+      "hi": "#a6bc78",
+      "mid": "#557b43",
+      "low": "#345836",
+      "text": "#fff4d3",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/green_normal.png",
+      "pressed": "assets/ui/buttons/green_pressed.png",
+      "disabled": "assets/ui/buttons/green_disabled.png"
+    },
+    "water": {
+      "edge": "#24434a",
+      "hi": "#a1dadd",
+      "mid": "#407d90",
+      "low": "#285666",
+      "text": "#fff9da",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/water_normal.png",
+      "pressed": "assets/ui/buttons/water_pressed.png",
+      "disabled": "assets/ui/buttons/water_disabled.png"
+    },
+    "gold": {
+      "edge": "#71491f",
+      "hi": "#ffe9a0",
+      "mid": "#dfb557",
+      "low": "#a57431",
+      "text": "#4c301a",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/gold_normal.png",
+      "pressed": "assets/ui/buttons/gold_pressed.png",
+      "disabled": "assets/ui/buttons/gold_disabled.png"
+    },
+    "discard": {
+      "edge": "#583e29",
+      "hi": "#ffe5ae",
+      "mid": "#debc7e",
+      "low": "#aa773e",
+      "text": "#4c301a",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/discard_normal.png",
+      "pressed": "assets/ui/buttons/discard_pressed.png",
+      "disabled": "assets/ui/buttons/discard_disabled.png"
+    },
+    "locked": {
+      "edge": "#887b60",
+      "hi": "#e1d6b8",
+      "mid": "#cabe9e",
+      "low": "#ab9b7b",
+      "text": "#70654f",
+      "logicalSize": [
+        96,
+        44
+      ],
+      "fileSize": [
+        100,
+        48
+      ],
+      "drawOffset": [
+        -2,
+        -2
+      ],
+      "nineSlice": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "normal": "assets/ui/buttons/locked_normal.png",
+      "pressed": "assets/ui/buttons/locked_pressed.png",
+      "disabled": "assets/ui/buttons/locked_disabled.png"
+    }
+  },
+  "village": {
+    "logicalSize": [
+      320,
+      500
+    ],
+    "imageDry": "assets/scenes/village/village_dry.png",
+    "imageIrrigated": "assets/scenes/village/village_irrigated.png",
+    "reference": "reference/village_layout_390.png",
+    "hotspotsUnit": "% of scene [left,top,width,height]",
+    "hotspots": {
+      "shop": [
+        10,
+        18.6,
+        31.5,
+        17.7
+      ],
+      "bag": [
+        63.3,
+        18.3,
+        31,
+        18.3
+      ],
+      "levels": [
+        10.5,
+        39.6,
+        41,
+        25.4
+      ],
+      "rank": [
+        65.3,
+        42.7,
+        26.3,
+        15.4
+      ],
+      "supply": [
+        65.7,
+        63,
+        25.5,
+        13.4
+      ]
+    },
+    "quest": {
+      "leftPercent": 10,
+      "rightPercent": 10,
+      "bottomPercent": 3
+    },
+    "intro": "overlay inside village, aligned bottom, not appended below home; first click start only",
+    "sourceCss": "reference/demo_latest_css.css"
+  },
+  "audio": {
+    "defaultEnabled": true,
+    "settingKey": "soundEnabled",
+    "masterGainReference": 0.45,
+    "source": "第17版HTML实时合成的音色、音高与时长参数离线渲染（非浏览器采样；水流为可循环对应版本）",
+    "cueMap": {
+      "click": {
+        "path": "assets/audio/click.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 80,
+        "loop": false,
+        "peakDbFS": -28.7,
+        "trigger": "普通按钮"
+      },
+      "select": {
+        "path": "assets/audio/select.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 135,
+        "loop": false,
+        "peakDbFS": -30.7,
+        "trigger": "选择/取消目标"
+      },
+      "place": {
+        "path": "assets/audio/place.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 115,
+        "loop": false,
+        "peakDbFS": -22.4,
+        "trigger": "成功铺设"
+      },
+      "undo": {
+        "path": "assets/audio/undo.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 165,
+        "loop": false,
+        "peakDbFS": -28,
+        "trigger": "撤回/回收/取回"
+      },
+      "discard": {
+        "path": "assets/audio/discard.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 190,
+        "loop": false,
+        "peakDbFS": -26.6,
+        "trigger": "弃件成功"
+      },
+      "invalid": {
+        "path": "assets/audio/invalid.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 125,
+        "loop": false,
+        "peakDbFS": -28,
+        "trigger": "非法操作/广告加载失败"
+      },
+      "start": {
+        "path": "assets/audio/start.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 425,
+        "loop": false,
+        "peakDbFS": -23.8,
+        "trigger": "实际开始关卡"
+      },
+      "flowStart": {
+        "path": "assets/audio/flowStart.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 255,
+        "loop": false,
+        "peakDbFS": -25.6,
+        "trigger": "放水起始"
+      },
+      "win_1": {
+        "path": "assets/audio/win_1.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 705,
+        "loop": false,
+        "peakDbFS": -22.3,
+        "trigger": "一星通关"
+      },
+      "win_2": {
+        "path": "assets/audio/win_2.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 775,
+        "loop": false,
+        "peakDbFS": -22.3,
+        "trigger": "二星通关"
+      },
+      "win_3": {
+        "path": "assets/audio/win_3.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 895,
+        "loop": false,
+        "peakDbFS": -22.3,
+        "trigger": "三星通关"
+      },
+      "fail": {
+        "path": "assets/audio/fail.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 695,
+        "loop": false,
+        "peakDbFS": -25.7,
+        "trigger": "放水未达标"
+      },
+      "coin": {
+        "path": "assets/audio/coin.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 395,
+        "loop": false,
+        "peakDbFS": -23.4,
+        "trigger": "购买/扩容/金币获得"
+      },
+      "gift": {
+        "path": "assets/audio/gift.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 490,
+        "loop": false,
+        "peakDbFS": -25.2,
+        "trigger": "真实补给入包"
+      },
+      "clock": {
+        "path": "assets/audio/clock.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 95,
+        "loop": false,
+        "peakDbFS": -28.9,
+        "trigger": "剩余5至1秒各一次"
+      },
+      "time": {
+        "path": "assets/audio/time.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 465,
+        "loop": false,
+        "peakDbFS": -25,
+        "trigger": "沙漏成功"
+      },
+      "bomb": {
+        "path": "assets/audio/bomb.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 335,
+        "loop": false,
+        "peakDbFS": -23.4,
+        "trigger": "炸药/阿石成功"
+      },
+      "turn": {
+        "path": "assets/audio/turn.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 205,
+        "loop": false,
+        "peakDbFS": -28.2,
+        "trigger": "改向/阿实移动成功"
+      },
+      "shuffle": {
+        "path": "assets/audio/shuffle.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 385,
+        "loop": false,
+        "peakDbFS": -29,
+        "trigger": "推车成功"
+      },
+      "hint": {
+        "path": "assets/audio/hint.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 385,
+        "loop": false,
+        "peakDbFS": -25.6,
+        "trigger": "指南针提示"
+      },
+      "cross": {
+        "path": "assets/audio/cross.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 355,
+        "loop": false,
+        "peakDbFS": -22.5,
+        "trigger": "十字/阿十成功"
+      },
+      "revive": {
+        "path": "assets/audio/revive.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 605,
+        "loop": false,
+        "peakDbFS": -24.9,
+        "trigger": "复活成功"
+      },
+      "water_loop": {
+        "path": "assets/audio/water_loop.wav",
+        "format": "PCM WAV mono 16-bit",
+        "sampleRate": 44100,
+        "durationMs": 3000,
+        "loop": true,
+        "peakDbFS": -27.2,
+        "trigger": "真实水流动画期间循环，停止时淡出"
+      }
+    },
+    "playback": "flowStart 与 water_loop 按真实传播时长管理；win 根据星级选择；暂停/隐藏/静音停止、禁止重开结算重复响"
+  },
+  "chapter": {
+    "levelCount": 10,
+    "mapPreview": "reference/chapter_10_levels.png",
+    "config": "reference/demo_levels.json",
+    "renderer": "render/chapter_renderer.js",
+    "mapRevision": 2,
+    "terrainRules": {
+      "void": "非农田（透明地形层），不可铺/炸，不计分母",
+      "source": "田外各方向配置，主池永不占格",
+      "dry": "可铺设，通水恢复绿意",
+      "spring": "独立水源，泉眼本格计已灌溉",
+      "high": "固定土坎",
+      "bonusReservoir": "右侧田外可选目标，+80分"
+    }
+  },
+  "emergencyRepair": {
+    "phase": "REPAIR",
+    "replacesPerRevive": 2,
+    "maxHints": 3,
+    "freezeTimer": true,
+    "selfPlacedOnly": true,
+    "chooseMasks": [
+      10,
+      5,
+      15,
+      14,
+      11,
+      7,
+      13,
+      9,
+      12,
+      3,
+      6
+    ],
+    "confirmRequired": true,
+    "preserveHandBagAndSkill": true,
+    "unusedExpires": true,
+    "repairDock": "6 columns, 2 rows, temporarily replaces hand/action bar",
+    "reference": "reference/emergency_repair_logic.js"
+  }
+}
