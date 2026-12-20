@@ -36,7 +36,7 @@ shuiqu-game/
 ├── web-server.js / web.html    # 本地浏览器预览与 wx 垫片（localStorage 存档）
 ├── test.js                     # 纯逻辑单元测试（84 项）
 ├── asset_manifest.json         # 最新素材包清单（参考）
-├── assets/                     # 独立素材包 PNG / WAV（十关场景、地形、角色、管件、UI、音效）
+├── assets/                     # 独立素材包 PNG / WAV（村庄场景、地形、角色、管件、UI、音效）
 ├── src/
 │   ├── config.js               # 关卡引用/地形/道具/经济/教学/评分/救援 + RUNTIME 配置
 │   ├── audio.js                # SoundManager：23 个 WAV 音效、水流循环、静音开关
@@ -49,7 +49,7 @@ shuiqu-game/
 │   │   ├── save.js             # 存档 schema v3、Demo/正式存档隔离
 │   │   └── session.js          # 状态机：村庄/剧情/局内/REPAIR/复活/补给/广告/榜单/设置/商店/筹备
 │   └── render/
-│       ├── assets.js           # 素材清单与加载（309 项，含十关 264/302/396 底图）
+│       ├── assets.js           # 素材清单与加载（269 项运行时资源）
 │       ├── scenePainter.js     # 第20版十关差异化场景绘制器（缓存底图，动态田格/管件/水流/预览）
 │       ├── village_renderer.js # 素材包自带村庄场景渲染器（320×500）
 │       ├── uiKit.js            # 皮肤直绘 / 九宫格 / 文本工具
@@ -156,7 +156,7 @@ shuiqu-game/
 
 ## 素材与还原说明
 
-- 十关场景由 `scenePainter.js` 按素材包第 20 版 `chapter_renderer.js` 逻辑移植，直接使用素材包 `terrain/`（tree/house/spring/high/dry/pool）与程序化像素绘制；底图按关卡与显示高度（264/302/396）缓存离屏 Canvas，390 宽最近邻缩放。十关 `assets/scenes/level_*.png` 与 `board_terrain.png` 已全部导入并映射。
+- 十关场景由 `scenePainter.js` 按素材包第 20 版 `chapter_renderer.js` 逻辑移植，直接使用素材包 `terrain/`（tree/house/spring/high/dry/pool）与程序化像素绘制；底图按关卡与显示高度（264/302/396）缓存离屏 Canvas，390 宽最近邻缩放。为满足微信小游戏 4MB 源码包限制，不再打包未在运行时使用的 `assets/scenes/level_*.png` 大图，工程总大小约 2.8MB。
 - 管件、UI 按钮、图标、角色头像与村庄首页继续复用原素材包 PNG；音效继续使用 23 个 WAV（`water_loop.wav` 水流循环）。
 - 未使用整张参考图/截图作为背景，未用 HTML/CSS/DOM 作为小游戏实现。
 

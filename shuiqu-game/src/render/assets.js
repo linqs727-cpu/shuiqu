@@ -2,7 +2,7 @@
 // AssetLoader —— 素材包 PNG 清单与加载（微信小游戏 wx.createImage）
 // UI 皮肤尺寸来自 asset_manifest.json：logicalSize / fileSize / drawOffset
 // ============================================================
-const { PIPE_LIST, LEVELS } = require('../config')
+const { PIPE_LIST } = require('../config')
 
 // UI 皮肤元数据：logical 逻辑按钮尺寸，file PNG 实际尺寸（外围含 2px 绘制留白）
 const UI_SKINS = {
@@ -127,16 +127,7 @@ function buildAssetMap() {
   // 预置件角标
   map.preplaced_marker = 'assets/pipes/preplaced_marker.png'
 
-  // 场景底图与非农田地形层（第20版十关：横向关 264/396，上下水源关 302/396）
-  for (const lv of LEVELS) {
-    const side = lv.source ? lv.source.side : 'W'
-    const heights = (side === 'N' || side === 'S') ? [302, 396] : [264, 396]
-    for (const h of heights) {
-      map[`scene_${lv.id}_${lv.n}_${h}`] = `assets/scenes/level_${lv.id}_${lv.n}x${lv.n}_${h}_base.png`
-      map[`scene_board_${lv.id}_${lv.n}_${h}`] = `assets/scenes/level_${lv.id}_${lv.n}x${lv.n}_${h}_board_terrain.png`
-    }
-  }
-
+  // 十关场景由 scenePainter 程序绘制，不再打包 level_* 大图以控制小游戏包体 ≤4MB
   // 田格 22 / 30 / 45 px
   for (const size of [22, 30, 45]) {
     map[`tile${size}_tree`] = `assets/tiles/${size}px/tree_tile.png`
